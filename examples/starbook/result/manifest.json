@@ -532,67 +532,67 @@
           "key": "dusk_starbook_0027",
           "ticks": 2,
           "tick": 2,
-          "frame": 2
+          "frame": 1
         },
         {
           "key": "dusk_starbook_0028",
           "ticks": 2,
           "tick": 4,
-          "frame": 4
+          "frame": 2
         },
         {
           "key": "dusk_starbook_0029",
           "ticks": 2,
           "tick": 6,
-          "frame": 6
+          "frame": 3
         },
         {
           "key": "dusk_starbook_0030",
           "ticks": 2,
           "tick": 8,
-          "frame": 8
+          "frame": 5
         },
         {
           "key": "dusk_starbook_0031",
           "ticks": 2,
           "tick": 10,
-          "frame": 9
+          "frame": 6
         },
         {
           "key": "dusk_starbook_0032",
           "ticks": 2,
           "tick": 12,
-          "frame": 11
+          "frame": 12
         },
         {
           "key": "dusk_starbook_0033",
           "ticks": 2,
           "tick": 14,
-          "frame": 12
+          "frame": 16
         },
         {
           "key": "dusk_starbook_0034",
           "ticks": 2,
           "tick": 16,
-          "frame": 14
+          "frame": 20
         },
         {
           "key": "dusk_starbook_0035",
           "ticks": 2,
           "tick": 18,
-          "frame": 15
+          "frame": 21
         },
         {
           "key": "dusk_starbook_0036",
           "ticks": 2,
           "tick": 20,
-          "frame": 18
+          "frame": 22
         },
         {
           "key": "dusk_starbook_0037",
           "ticks": 2,
           "tick": 22,
-          "frame": 19
+          "frame": 24
         }
       ],
       "order": [
@@ -621,27 +621,35 @@
         "dusk_starbook_0037",
         "dusk_starbook_0037"
       ],
-      "job": "starbook_back_13",
+      "job": "starbook_back_06",
       "guides": [
         [
           0,
           "back_right_contact"
         ],
         [
-          11,
+          9,
+          "back_left_pass"
+        ],
+        [
+          19,
           "back_left_contact"
         ],
         [
-          21,
+          29,
+          "back_right_pass"
+        ],
+        [
+          38,
           "back_right_contact"
         ]
       ],
-      "prompt": "How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot 1) aligns with the 0.92-second mark of the target video.\n\nintegrated_multimodal_description: [Shot 1] A locked-off full-body shot of a single hand-inked 2D fantasy game sprite with clean dark outlines and flat cel shading. Seen from behind, two small white horns rise above the mage's white hair. Three pointed locks of hair hang straight down from the head, ending in a complete dark outline just above the waist. Below them a single thick white dragon tail starts at the lower back over the white and gold skirt, sweeps out to screen right and curls upward into a pointed tip. The tail has its own bold dark outline, separate from the hair above. Two short peach heels under the scalloped hem. An open book with ivory pages floats in a clear gap to screen left. From behind she takes two lively, light-footed steps away in place over 0.92 seconds. A jaunty walk, weight clearly shifting over the supporting foot. First the left shoulder swings back, then the right. On each step the head dips and tilts to one side, both horns moving together. Her layered white hair swishes out past each shoulder in turn. The little dress flares and settles. Her two round heels stay visible beneath the hem, stepping alternately. The chubby white dragon tail holds its crescent curl out to the right at belt height. The floating open book on the left rises and dips, following her with a slight delay. Her back faces us at a constant distance. The full silhouette stays in the frame at a constant scale. The background is completely uniform saturated chroma-key green from edge to edge, without a ground line, cast shadow, other figures or text. The light and camera remain fixed.\n\noverall_soundscape: Silence.\n\nnon_diegetic_music: N/A",
+      "prompt": "How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot 1) aligns with the 1.62-second mark of the target video.\n\nintegrated_multimodal_description: [Shot 1] A locked-off full-body shot of a single hand-inked 2D fantasy game sprite with clean dark outlines and flat cel shading. Seen from behind, two small white horns rise above the mage's white hair. Three pointed locks of hair hang straight down from the head, ending in a complete dark outline just above the waist. Below them a single thick white dragon tail starts at the lower back over the white and gold skirt, sweeps out to screen right and curls upward into a pointed tip. The tail has its own bold dark outline, separate from the hair above. Two short peach heels under the scalloped hem. An open book with ivory pages floats in a clear gap to screen left. The camera follows from directly behind at a fixed distance. She walks away in place over 1.62 seconds. Two small even alternating steps, one heel rolling off the ground while the other foot takes her weight. Her body dips softly twice. The hair falls straight down and the tips bounce just above her belt with her head. The dragon tail moves independently, following the slight sway of her hips with a little delay. Its broad base stays low on the skirt and its curled tip traces a shallow arc on the right side of the frame. The dark contour between the hair and the dragon tail stays clear. The open book nods slightly on the left. She remains fully rear-facing. The full silhouette stays in the frame at a constant scale. The background is completely uniform saturated chroma-key green from edge to edge, without a ground line, cast shadow, other figures or text. The light and camera remain fixed.\n\noverall_soundscape: Silence.\n\nnon_diegetic_music: N/A",
       "origin": "comfy_history",
-      "length": 22,
+      "length": 39,
       "storyboard": true
     }
   },
   "start": "walkingRightLeft",
-  "sha256": "02bbf6c09198616064a7a8e76e36b503e4fec855a3e021f618e7b19b94387828"
+  "sha256": "9084fe1c26fab643cbf7eac7263a27b39a8ff285a5c1a6fd3073b833c9271565"
 }
