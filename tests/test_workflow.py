@@ -5,9 +5,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageChops
 
-from doveart import atlas, binary, h3, release, start, take, walk
+from doveart import atlas, binary, h3, loops, release, start, take, walk
 from doveart import project as p
 from doveart.cli import scale_value, starter
 from scripts import lock_layers
@@ -102,6 +102,11 @@ class Workflow(unittest.TestCase):
         desktop = self.work / "desktop"
         report = p.read(release.stage(dest, desktop, block=None))
         self.assertIsNone(report["astc"])
+        self.assertEqual(len(report["loops"]), 3)
+        for clip in layout["clips"].values():
+            seam = report["loops"][clip["animation"]]
+            self.assertEqual(clip["seam"], seam)
+            self.assertFalse(seam["warnings"])
         for key, digest in report["sha256"].items():
             self.assertEqual(p.sha(desktop / key), digest)
         png = desktop / "assets/images"
@@ -113,6 +118,49 @@ class Workflow(unittest.TestCase):
             self.assertEqual(
                 sum((gif.seek(i), gif.info["duration"])[1] for i in range(gif.n_frames)), 800
             )
+
+    def test_loop_motion_and_exposures(self):
+        pose = p.image(EXAMPLE / "art/side_right_contact.png")
+
+        def inspect(xs, last_ticks=1):
+            # Translate the same fixture to isolate timing and direction from changes of pose.
+            frames = {i: ImageChops.offset(pose, x, 0) for i, x in enumerate(xs)}
+            items = [{"key": i, "ticks": 1} for i in frames]
+            items[-1]["ticks"] = last_ticks
+            return loops.inspect(items, frames)
+
+        still = inspect([0])
+        self.assertIsNone(still["ratio"])
+        self.assertFalse(still["warnings"])
+        self.assertIn("重复首画", inspect([0, 1, 2, 0])["warnings"])
+        jump = inspect([0, 1, 2, 3, 4, 5])
+        self.assertIn("画面跳变", jump["warnings"])
+        self.assertIn("重心位置跳变", jump["warnings"])
+        turn = inspect([0, 1, 2, 2, 1, 0, -1, -1, 0, 1])
+        self.assertAlmostEqual(turn["ratio"], 1.0)
+        self.assertIn("重心速度或方向突变", turn["warnings"])
+        slow = inspect([0, 1, 2, 1, 0, -1], last_ticks=8)
+        self.assertIn("接缝停顿", slow["warnings"])
+        self.assertEqual(slow["velocity_px_per_tick"][1], [0.125, 0])
+
+    def test_release_rechecks_seam_without_trusting_cached_report(self):
+        obj, keys = self.subset()
+        obj.pop("storyboards")
+        obj["actions"] = {
+            "walk": dict(numbers=[1, 2, 3, 4], ticks=[2] * 4, source=keys[:3] + keys[:1], loop=True),
+            "once": dict(reuse="walk", loop=False),
+        }
+        folder, output = self.work / "bad", self.work / "package"
+        layout = atlas.build(p.validate(obj), EXAMPLE, folder)
+        self.assertNotIn("seam", layout["clips"]["once"])
+        layout["clips"]["walk"].pop("seam")
+        p.write(folder / "manifest.json", layout)
+        with self.assertRaisesRegex(ValueError, "重复首画"):
+            release.stage(folder, output, None)
+        self.assertFalse(output.exists())
+        result = p.read(release.stage(folder, output, None, allow_loop_warnings=True))
+        self.assertEqual(len(result["loops"]), 1)
+        self.assertIn("重复首画", next(iter(result["loops"].values()))["warnings"])
 
     def test_walk_gif_uses_dove_timing(self):
         dest = self.work / "walk.gif"
@@ -221,13 +269,16 @@ class Workflow(unittest.TestCase):
     def test_public_project_is_only_three_directions(self):
         obj = self.project
         self.assertEqual(set(obj["actions"]), {SIDE, "walkingDown", BACK})
-        self.assertEqual(len(obj["poses"]), 12)
+        board = {pose for poses in obj["storyboards"].values() for _, pose in poses}
+        self.assertEqual(len(board), 12)
+        self.assertEqual(set(obj["poses"]) - board, {"front_close_right", "front_close_left"})
         for a in obj["actions"]:
             self.assertEqual(len(p.sequence(p.rows(obj, a))), 24)
             run = self.work / a
             plan = h3.prepare(obj, EXAMPLE, a, run)
             job, graph = h3.check_job(obj, EXAMPLE, run)
             self.assertEqual(plan, job)
+            self.assertEqual(job["guides"][0][1], job["guides"][-1][1])
             nodes = [node["class_type"] for node in graph.values()]
             self.assertEqual(nodes.count("MiniMaxH3AddGuide"), len(job["guides"]) - 2)
             self.assertEqual(nodes.count("MiniMaxH3ImageToVideo"), 1)
@@ -386,6 +437,8 @@ class Workflow(unittest.TestCase):
             take.sample(obj, EXAMPLE, run, self.work / "dup", [0, 1, 2, 3])
         selected = self.work / "chosen"
         take.sample(obj, EXAMPLE, run, selected, [0, 5, 10, 16])
+        record = p.read(selected / "take.json")
+        self.assertEqual(record["seam"]["mae"], record["frames"][-1]["next_mae"])
         dest = self.work / "build"
         layout = atlas.build(obj, EXAMPLE, dest, [selected])
         self.assertEqual(layout["clips"][SIDE]["origin"], "manual")

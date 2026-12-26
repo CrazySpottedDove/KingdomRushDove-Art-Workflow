@@ -302,25 +302,25 @@
           "key": "dusk_starbook_0010",
           "ticks": 2,
           "tick": 16,
-          "frame": 23
+          "frame": 25
         },
         {
           "key": "dusk_starbook_0011",
           "ticks": 2,
           "tick": 18,
-          "frame": 26
+          "frame": 28
         },
         {
           "key": "dusk_starbook_0012",
           "ticks": 2,
           "tick": 20,
-          "frame": 28
+          "frame": 32
         },
         {
           "key": "dusk_starbook_0013",
           "ticks": 2,
           "tick": 22,
-          "frame": 31
+          "frame": 36
         }
       ],
       "order": [
@@ -375,7 +375,32 @@
       "prompt": "How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot 1) aligns with the 1.62-second mark of the target video.\n\nintegrated_multimodal_description: [Shot 1] A locked-off full-body shot of a single hand-inked 2D fantasy game sprite with clean dark outlines and flat cel shading. A tiny white-haired mage with exactly two upturned white horns and a completely blank, featureless peach face under heavy bangs. Her long white hair falls from her head in three broad pointed locks. A separate thick white dragon tail grows from the small of her back and curls up to a tapered tip on screen left, outlined separately below the hair. Her outfit is a white capelet, a plain neck bow, long white sleeves, a narrow gold belt, a gold-edged scalloped white overdress and a long split back hem. Only two small warm peach ankles and rounded bare feet peek out below the hem. Her mitten hands rest by her chin and waist. A separate open navy book with ivory pages and one gold four-point star floats beside her on screen right. Fixed elevated three-quarter view facing screen right for the whole loop. She walks in place at a relaxed pace, completing two short, distinct alternating steps in 1.62 seconds. Small feet peek out beneath the long skirt, passing close to the floor. The front foot plants and rolls back as the other passes through and lands just ahead, then they exchange roles to close the loop. Her head and shoulders gently rise and settle twice, the low gold-trimmed hem sways over the ankles. The heavy white dragon tail at her lower back follows the hips, its curled tip tracing a small arc on screen left. The long hair follows the head with a slight delay, separate from the tail. The book in front of her nods lightly in its own space. One hand stays by the chin and the other by the belt. The full silhouette stays in the frame at a constant scale. The background is completely uniform saturated chroma-key green from edge to edge, without a ground line, cast shadow, other figures or text. The light and camera remain fixed.\n\noverall_soundscape: Silence.\n\nnon_diegetic_music: N/A",
       "origin": "comfy_history",
       "length": 39,
-      "storyboard": true
+      "storyboard": true,
+      "seam": {
+        "mae": 12.634,
+        "median_mae": 14.304,
+        "ratio": 0.883,
+        "offset_px": [
+          0.0518,
+          0.155
+        ],
+        "velocity_px_per_tick": [
+          [
+            -0.0966,
+            0.1951
+          ],
+          [
+            0.0259,
+            0.0775
+          ],
+          [
+            0.0313,
+            -0.0174
+          ]
+        ],
+        "velocity_change": 0.1698,
+        "warnings": []
+      }
     },
     "walkingDown": {
       "title": "正面行走",
@@ -511,7 +536,32 @@
       "prompt": "How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot 1) aligns with the 0.92-second mark of the target video.\n\nintegrated_multimodal_description: [Shot 1] A locked-off full-body shot of a single hand-inked 2D fantasy game sprite with clean dark outlines and flat cel shading. A tiny white-haired mage with exactly two upturned white horns and a completely blank, featureless peach face under heavy bangs. Her long white hair falls from her head in three broad pointed locks. A separate thick white dragon tail grows from the small of her back and curls up to a tapered tip on screen left, outlined separately below the hair. Her outfit is a white capelet, a plain neck bow, long white sleeves, a narrow gold belt, a gold-edged scalloped white overdress and a long split back hem. Only two small warm peach ankles and rounded bare feet peek out below the hem. Her mitten hands rest by her chin and waist. A separate open navy book with ivory pages and one gold four-point star floats beside her on screen right. Fixed front view. She walks delicately toward the viewer in place with the short measured stride of a lady holding a long dress. One smooth cycle of two quiet steps in 0.92 seconds. Small peach feet pass very close together under the gold-edged hem, each one skimming the floor just past its neighbor. Each ankle barely peeks below the dress. The head is upright and steady, with the smallest settling motion at footfall. The narrow skirt grazes the ankles, its gold scallops lifting and settling softly, her white hair ends follow a moment later. Her round dragon tail keeps its compact curl low to the left. The floating book is held quietly beside her. Her peach face stays blank, the mitten hands keep their pose. The full silhouette stays in the frame at a constant scale. The background is completely uniform saturated chroma-key green from edge to edge, without a ground line, cast shadow, other figures or text. The light and camera remain fixed.\n\noverall_soundscape: Silence.\n\nnon_diegetic_music: N/A",
       "origin": "comfy_history",
       "length": 22,
-      "storyboard": true
+      "storyboard": true,
+      "seam": {
+        "mae": 31.176,
+        "median_mae": 29.755,
+        "ratio": 1.048,
+        "offset_px": [
+          -0.0819,
+          -0.6045
+        ],
+        "velocity_px_per_tick": [
+          [
+            -0.0826,
+            -0.3984
+          ],
+          [
+            -0.041,
+            -0.3022
+          ],
+          [
+            -0.0205,
+            0.009
+          ]
+        ],
+        "velocity_change": 0.3119,
+        "warnings": []
+      }
     },
     "walkingUp": {
       "title": "背面行走",
@@ -639,9 +689,34 @@
       "prompt": "How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot 1) aligns with the 0.92-second mark of the target video.\n\nintegrated_multimodal_description: [Shot 1] A locked-off full-body shot of a single hand-inked 2D fantasy game sprite with clean dark outlines and flat cel shading. Rear view of a little white-haired mage with two tiny white horns and a white flared dress with a gold belt and scalloped hem. Three soft pointed white locks end freely at the belt. A separate thick white dragon tail grows from the lower back below the hair, curled up on screen right in a compact crescent. Both peach heels are visible below the skirt. A floating open navy book with cream pages on screen left. Fixed rear view. She takes two tiny, demure steps straight away from us, walking in place for one seamless cycle of 0.92 seconds. A modest unhurried gait, knees together under the long dress. Her small heels pass close to the floor on two narrow parallel tracks. First one heel shows just behind the scalloped edge, then the other. The skirt opens slightly over each moving ankle and settles again, its gold edge rippling softly. The three loose locks of hair fan out a little and fall back a moment later. Her head stays centered, upright and almost level. The little crescent tail remains curled up close to her waist on screen right with a mild bounce at the tip. The open book nods gently. Her back faces us throughout. The full silhouette stays in the frame at a constant scale. The background is completely uniform saturated chroma-key green from edge to edge, without a ground line, cast shadow, other figures or text. The light and camera remain fixed.\n\noverall_soundscape: Silence.\n\nnon_diegetic_music: N/A",
       "origin": "comfy_history",
       "length": 22,
-      "storyboard": true
+      "storyboard": true,
+      "seam": {
+        "mae": 34.158,
+        "median_mae": 42.272,
+        "ratio": 0.808,
+        "offset_px": [
+          0.0512,
+          -0.7545
+        ],
+        "velocity_px_per_tick": [
+          [
+            0.0979,
+            -0.6029
+          ],
+          [
+            0.0256,
+            -0.3773
+          ],
+          [
+            -0.1327,
+            -0.1027
+          ]
+        ],
+        "velocity_change": 0.3169,
+        "warnings": []
+      }
     }
   },
   "start": "walkingRightLeft",
-  "sha256": "b7881c01e50eed02c2564a49a203d18af4ced6a253c9cc6f7997453c5204e14a"
+  "sha256": "f9f364d92aeb9737f0abda955f0825144da987943b15195b09d8516c2e03e248"
 }

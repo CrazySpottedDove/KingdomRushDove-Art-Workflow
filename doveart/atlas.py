@@ -6,6 +6,7 @@ import math
 
 from PIL import Image
 
+from . import loops
 from .h3 import fingerprint, prompt
 from .project import (
     FPS,
@@ -245,6 +246,8 @@ def collect(project, root, takes, allow_reference):
                         else None
                     )
                     refs[row["key"]] = poses[guide] if guide else drawings[row["key"]]
+        if info.get("loop"):
+            info["seam"] = loops.inspect(items, drawings)
         clips[a] = info
     return drawings, refs, clips
 
@@ -333,6 +336,9 @@ def build(project, root, dest, paths=(), originals=False, keep=False, compare=()
         records = [takes[a][0] for a in project["actions"] if a in takes]
         # Different PNG encoders may produce different bytes for the same verified pixels.
         for record in records:
+            clip = clips[record["action"]]
+            if "seam" in clip:
+                record["seam"] = clip["seam"]
             for item in record["frames"]:
                 item["sha256"] = sha(dest / "frames" / (item["key"] + ".png"))
         write(dest / "takes.json", records)

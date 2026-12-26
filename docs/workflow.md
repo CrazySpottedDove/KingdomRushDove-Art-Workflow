@@ -135,7 +135,7 @@ doveart ingest "$project" "${job}_back" work/decoded_back
 
 ```bash
 doveart take "$project" "${job}_side" "$work/takes/side" \
-  --frames 0 5 7 10 13 15 19 21 23 26 28 31
+  --frames 0 5 7 10 13 15 19 21 25 28 32 36
 doveart take "$project" "${job}_front" "$work/takes/front" \
   --frames 0 3 4 5 10 11 12 13 15 16 19 20
 doveart take "$project" "${job}_back" "$work/takes/back" \
@@ -149,6 +149,20 @@ doveart build "$project" "$work/review" \
 打开 `review/index.html` 看左边的关键姿势与右边的成片。先用真实速度和游戏比例判断重心、步幅与姿态，再慢放检查脚底滑动、衣摆穿插、发梢和尾巴黏连、书本闪烁。地址末尾加 `#walkingUp` 直达背向。比较新旧版本可在另一次 `build` 中追加 `--compare` 和备选的选帧目录，备选只进入预览。两者需使用相同画布和游戏时序。
 
 `review/frames/` 保存透明帧。`build` 会从图集按坐标裁出每张画，还原原尺寸并逐像素比对。`manifest.json` 记录画布、锚点、裁切、顺序和校验信息。`takes.json` 汇总选帧。保留工程和成片文件夹就能像第 1 节一样离线重建，重新挑帧还需保留原片与对应的任务记录。
+
+### 检查循环接缝
+
+在 `review/index.html` 展开**查看循环接缝**，并排看末两张与头两张。点末张，再按右箭头越过接缝。先看脚是否沿原方向落地，再看头、裙摆、发梢、尾尖和持物有没有突然反向。打开连续移动，留意支撑脚是否打滑。
+
+```bash
+doveart check-loops "$work/review"
+```
+
+这个命令从透明图集重新取画，按游戏时序计算，不依赖 H3 或原视频。它也能检查旧版输出。每个标有 `loop: true` 的动作单独比较，发现异常时返回非零状态。指标解释见[接缝检查](project.md#循环接缝)。
+
+- **跳变**　打开原片编号图，找落脚前缺失的过渡。横向示例曾经从视频帧 31 直接回到 0。把最后四张从 23、26、28、31 调成 25、28、32、36 后，接缝像素差从 28.93 降到 12.63。完整看一轮，确认跳变没有被移到前一拍。
+- **停顿或突然反向**　检查是否重复选了首尾引导，或一张画停留过久。先保持游戏时长，从同一原片重新选帧。只看画面相似度容易选到停住的两张。
+- **重选**　换一个新的 `take` 目录，只重做问题方向，和其他已通过的选帧一起重新 `build`。试片和对照页会保留警告，方便逐帧核对。缺少过渡时再调整引导重新生成。
 
 ### 导出三向对比动图
 
@@ -174,6 +188,8 @@ doveart release "$work/review" "$work/desktop" --desktop-only
 doveart release "$work/review" "$work/stage" --block 8x8
 doveart check "$project" --lua "$work/review/animations.lua"
 ```
+
+打包前 `release` 会从图集重新检查循环。遇到警告会停止，不写出包。确认确实要保留刻意停顿或突然变向后，可在这次 `release` 命令后加 `--allow-loop-warnings`，警告仍记入 `checks.json`。
 
 `release` 自带二进制索引写入与读取验证，导出 `assets/images/`、`data/animations.lua` 和 `checks.json`。纹理压缩有损，桌面使用 BC3，安卓使用 ASTC 8×8。暂存目录可交给接入人员。工具不启动游戏、不安装资源。示例只含行走，正式使用前按[接入检查](../skills/kingdomrushdove-art/references/dove.md)核对目标角色需要的其他动作，按键合并动画表。
 

@@ -9,9 +9,9 @@ from pathlib import Path
 
 import numpy as np
 
-from . import binary
+from . import binary, loops
 from .atlas import animation_lua, restore
-from .project import fresh, image, name, natural, read, require, sha, under, write
+from .project import fresh, image, name, natural, read, require, sequence, sha, under, write
 
 
 def check_page(build):
@@ -101,21 +101,51 @@ def compress(page, manifest, src, dest, block, tmp):
     return {**stats, "astc_error": mobile}
 
 
-def stage(build, dest, block="8x8"):
+def pages(build):
+    sources = [(build, *check_page(build))]
+    if sources[0][1].get("effects"):
+        layers = under(build, "effects")
+        sources.append((layers, *check_page(layers)))
+    return sources
+
+
+def check_loops(sources):
+    """Recompute from the packed pixels, including builds predating seam reports."""
+    reports = {}
+    for _, manifest, page in sources:
+        for action, clip in manifest["clips"].items():
+            if not clip.get("loop"):
+                continue
+            rows = clip["frames"]
+            require(
+                rows and all(natural(r["ticks"]) and r["ticks"] <= 3600 for r in rows),
+                f"Bad timing for {action}",
+            )
+            require(sequence(rows) == clip["order"], f"Playback order mismatch for {action}")
+            require(clip["animation"] not in reports, "Duplicate animation")
+            drawings = {key: restore(page, manifest, key) for key in dict.fromkeys(clip["order"])}
+            reports[clip["animation"]] = loops.inspect(rows, drawings)
+    return reports
+
+
+def stage(build, dest, block="8x8", *, allow_loop_warnings=False):
     require(block in (None, "4x4", "8x8"), "Unsupported ASTC block")
     if block is not None:
         require(shutil.which("astcenc"), "Install astcenc for Android or use --desktop-only")
     build, dest = Path(build).resolve(), Path(dest).resolve()
     require(not dest.is_relative_to(build), "Stage outside the build")
     require(not dest.exists(), "Use an empty new destination")
-    sources = [(build, *check_page(build))]
-    if sources[0][1].get("effects"):
-        layers = under(build, "effects")
-        sources.append((layers, *check_page(layers)))
+    sources = pages(build)
     tables = [m for _, m, _ in sources]
     require(len({m["name"] for m in tables}) == len(tables), "Repeated atlas name")
     lua = animation_lua(*tables)
     require((build / "animations.lua").read_text(encoding="utf-8") == lua, "Changed animation table")
+    reports = check_loops(sources)
+    flagged = [loops.summary(a, r) for a, r in reports.items() if r["warnings"]]
+    if flagged and not allow_loop_warnings:
+        raise ValueError(
+            "\n".join(flagged) + "\nReview index.html before using --allow-loop-warnings."
+        )
     dest.parent.mkdir(parents=True, exist_ok=True)
     stats = []
     with tempfile.TemporaryDirectory(dir=dest.parent) as work:
@@ -130,6 +160,7 @@ def stage(build, dest, block="8x8"):
                 binary.save(target, manifest, mobile=True)
         report = {
             "astc": block,
+            "loops": reports,
             "atlases": stats,
             "sha256": {
                 p.relative_to(root).as_posix(): sha(p) for p in sorted(root.rglob("*")) if p.is_file()

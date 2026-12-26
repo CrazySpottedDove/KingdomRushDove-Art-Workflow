@@ -18,6 +18,7 @@
 
 ```bash
 doveart build examples/starbook/character.json work/starbook --replay examples/starbook/result
+doveart check-loops work/starbook
 doveart walk-gif work/starbook work/starbook.gif
 doveart release work/starbook work/starbook_pc --desktop-only
 ```
@@ -29,6 +30,8 @@ doveart release work/starbook work/starbook_pc --desktop-only
 | 背面 | `walkingUp` | 0026–0037 | 2 | 672 × 768，22 帧 |
 
 三向按侧面的小步走对齐，每轮两步，共 24 个逻辑帧（0.8 秒）。换脚时双脚贴近，头顶保持平稳，靠脚跟交替和裙边的起落读出步子。发梢轻轻收放，腰后的龙尾单独跟随。
+
+横向在原片第 36 帧后接第 0 帧。展开播放器中的「查看循环接缝」，点末张 `#0013`，按右箭头进入首张 `#0002`。本版接缝像素差相对其他相邻画面的中位数，横向为 0.88 倍、正面 1.05 倍、背面 0.81 倍。[如何检查和重选](../../docs/workflow.md#检查循环接缝)。
 
 正面另用了两张上一版 H3 原片里双脚靠近的过渡帧作为引导，分别是[右脚在前](art/front_close_right.png)和[左脚在前](art/front_close_left.png)。四格预演保留原板，便于对照。
 

@@ -6,7 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import h3
+from . import h3, loops
 from .project import (
     check_lua,
     fresh,
@@ -103,7 +103,9 @@ def parser():
     )
     q = command("walk-gif", "export a synced three-direction walk preview", "build", "out")
     q.add_argument("--font", type=Path, help="optional font for the project title and action names")
+    command("check-loops", "inspect atlas loop seams and fail on warnings", "build")
     q = command("release", "stage DDS, ASTC and engine binaries in a new directory", "build", "dest")
+    q.add_argument("--allow-loop-warnings", action="store_true", help="stage reviewed loop warnings")
     target = q.add_mutually_exclusive_group()
     target.add_argument("--desktop-only", action="store_true", help="export DDS/BIN without astcenc")
     target.add_argument("--block", choices=["8x8", "4x4"], default="8x8")
@@ -129,10 +131,21 @@ def execute(args):
         export(args.build, args.out, args.font)
         print(args.out)
         return
+    if cmd == "check-loops":
+        from .release import check_loops, pages
+
+        reports = check_loops(pages(args.build))
+        for action, report in reports.items():
+            print(loops.summary(action, report))
+        if not reports:
+            print("No looping clips")
+        require(not any(r["warnings"] for r in reports.values()), "Review flagged loops in index.html")
+        return
     if cmd == "release":
         from .release import stage
 
-        print(stage(args.build, args.dest, None if args.desktop_only else args.block))
+        block = None if args.desktop_only else args.block
+        print(stage(args.build, args.dest, block, allow_loop_warnings=args.allow_loop_warnings))
         return
     root = args.project.resolve().parent
     project = validate(read(args.project))
@@ -191,6 +204,9 @@ def execute(args):
         print(args.out)
     elif cmd == "take":
         print(len(sample(project, root, args.run, args.dest, args.frames)), "registered drawings")
+        record = read(args.dest / "take.json")
+        if "seam" in record:
+            print(loops.summary(record["action"], record["seam"]))
     elif cmd == "build":
         from .atlas import build
 
@@ -205,6 +221,9 @@ def execute(args):
             args.replay,
         )
         print(f"{len(result['cells'])} drawings  {args.dest / 'index.html'}")
+        for action, clip in result["clips"].items():
+            if "seam" in clip:
+                print(loops.summary(action, clip["seam"]))
 
 
 def main():

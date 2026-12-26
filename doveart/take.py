@@ -5,6 +5,7 @@ import math
 
 from PIL import Image, ImageDraw, ImageFont
 
+from . import loops
 from .h3 import check_job, check_video
 from .imaging import compare, recover
 from .project import fresh, image, natural, poses_for, require, rows, sha, write
@@ -84,6 +85,9 @@ def sample(project, root, run, dest, indices):
             r["next_mae"] = compare(drawings[r["key"]], drawings[items[(i + 1) % len(items)]["key"]])[
                 "mae"
             ]
+    review = {}
+    if project["actions"][a].get("loop"):
+        review["seam"] = loops.inspect(items, drawings, [r["next_mae"] for r in items])
     fresh(dest)
     for r in items:
         target = dest / (r["key"] + ".png")
@@ -93,6 +97,7 @@ def sample(project, root, run, dest, indices):
         dest / "take.json",
         {
             "action": a,
+            **review,
             "job": job["name"],
             "source": job["source"],
             "frames": items,

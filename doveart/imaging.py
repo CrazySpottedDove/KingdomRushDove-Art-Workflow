@@ -144,6 +144,10 @@ def compare(a, b):
     aa = np.asarray(a, dtype=np.float32) / 255
     bb = np.asarray(b, dtype=np.float32) / 255
     mask = (aa[..., 3] > 0.05) | (bb[..., 3] > 0.05)
+    if not mask.any():  # Faint effects can be entirely below the usual noise floor.
+        mask = (aa[..., 3] > 0) | (bb[..., 3] > 0)
+        if not mask.any():
+            return {"mae": 0.0, "iou": 1.0}
     aa, bb = aa[mask], bb[mask]
     da = aa[:, 3:] - bb[:, 3:]
     dc = aa[:, :3] * aa[:, 3:] - bb[:, :3] * bb[:, 3:]

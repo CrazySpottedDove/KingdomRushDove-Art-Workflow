@@ -10,7 +10,7 @@
 
 [打开示例目录](examples/starbook)　·　[36 张透明帧](examples/starbook/result/frames)　·　[透明图集](examples/starbook/result/dusk_starbook.png)　·　[图集坐标](examples/starbook/result/dusk_starbook.lua)　·　[动画表](examples/starbook/result/animations.lua)　·　[选帧记录](examples/starbook/result/takes.json)
 
-这是从 MiniMax H3 实际生成的三段视频中选出的画面。每向 12 张，按每秒 30 个逻辑帧播放，一轮 0.8 秒。下载后双击 `examples/starbook/result/index.html` 即可离线对照关键姿势和成片，支持原比例、慢放、逐帧、移动和切换底色。直接查看无需安装任何软件包。
+这是从 MiniMax H3 实际生成的三段视频中选出的画面。每向 12 张，按每秒 30 个逻辑帧播放，一轮 0.8 秒。下载后双击 `examples/starbook/result/index.html` 即可离线对照关键姿势和成片，支持原比例、慢放、逐帧、移动和切换底色。展开「查看循环接缝」可对照末两张和头两张。直接查看无需安装任何软件包。
 
 ## 先跑通一次
 
@@ -44,6 +44,7 @@ doveart init work/hero --name hero --three-views \
 | 切板并对齐 | `board`、`check`、`preview` | 12 张关键姿势和预演网页 |
 | 做出连续动画 | `plan`、`render`、`raw`，需[本地 H3](docs/models.md) | 引导图、节点图、提示词、无损原片与可选 MP4 |
 | 挑出游戏用帧 | `contact`、`take`、`build`、`walk-gif` | 带编号全帧图、透明帧、离线对照、动图、PNG 图集和 Lua |
+| [检查循环接缝](docs/workflow.md#检查循环接缝) | `doveart check-loops examples/starbook/result` | 检查首尾跳变、停顿、重心移动和速度方向，交付时自动复查 |
 | 压缩并交付 | `release`，安卓另装 astcenc | PC 的 DDS/BIN、安卓的 ASTC/ABIN、校验清单 |
 
 已有透明原稿或无损序列也可以从中间开始。`doveart --help` 列出命令，`python -m unittest discover -s tests -v` 运行离线测试。权重、输入参考照片和绿底原片不在仓库内。[资源与使用范围](NOTICE.md)。

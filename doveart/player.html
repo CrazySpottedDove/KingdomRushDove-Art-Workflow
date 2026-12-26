@@ -364,6 +364,40 @@
       color: var(--white);
       padding-top: 7px;
     }
+    #seam {
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    #seam.warn summary {
+      color: var(--impact);
+    }
+    #join {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      max-width: 820px;
+      margin: 12px auto;
+      gap: 5px;
+    }
+    #join button {
+      padding: 0 0 6px;
+      font-size: 12px;
+      white-space: normal;
+    }
+    #join canvas {
+      display: block;
+      width: 100%;
+      background: #adb3c6;
+      margin-bottom: 5px;
+      border-radius: 5px 5px 0 0;
+    }
+    #join .boundary {
+      border-color: var(--mint);
+      color: var(--mint);
+    }
+    #motion {
+      color: var(--muted);
+      text-align: center;
+    }
     footer {
       margin: 15px 2px;
       gap: 18px;
@@ -671,6 +705,11 @@
         <strong id="filmLabel">试片选帧</strong><span class="dim" id="frameInfo"></span>
       </div>
       <div id="timeline" aria-label="按画号跳转"></div>
+      <details id="seam" hidden>
+        <summary id="seamTitle"></summary>
+        <div id="join" aria-label="循环前后的画面"></div>
+        <p id="motion"></p>
+      </details>
       <p id="note"></p>
       <p id="findings"></p>
     </div>
@@ -847,7 +886,8 @@
       if (!value) revealFrame();
     }
     function seek(t) {
-      state.elapsed = mod(t, clip().order.length);
+      // Keep world movement continuous when stepping across the wrap.
+      state.elapsed = state.travel ? Math.floor(state.elapsed) - state.tick + t : mod(t, clip().order.length);
       draw(true);
       play(false);
     }
@@ -859,6 +899,34 @@
       if (item.right > rect.right) strip.scrollLeft += item.right - rect.right + 3;
     }
 
+    function showSeam(curr) {
+      const s = curr.seam;
+      $("seam").hidden = !s || curr.frames.length < 2;
+      $("join").replaceChildren();
+      if ($("seam").hidden) return;
+      const ratio = s.ratio == null ? "无比较基准" : "帧间差中位数的 " + s.ratio.toFixed(2) + " 倍";
+      $("seam").classList.toggle("warn", s.warnings.length > 0);
+      $("seamTitle").textContent =
+        "查看循环接缝　末张 → 首张　" + ratio +
+        (s.warnings.length ? "　请复核 " + s.warnings.join("、") : "");
+      const rows = curr.frames;
+      const labels = ["前一张", "末张", "首张", "后一张"];
+      const offsets = rows.length < 4 ? [-1, 0] : [-2, -1, 0, 1];
+      for (const offset of offsets) {
+        const row = rows.at(mod(offset, rows.length));
+        const b = document.createElement("button");
+        if (offset === -1 || offset === 0) b.className = "boundary";
+        thumb(b, row.key);
+        b.append(labels[offset + 2] + " " + poseLabel(row.key));
+        b.onclick = () => seek(offset === -1 ? curr.order.length - 1 : row.tick);
+        $("join").append(b);
+      }
+      const speeds = s.velocity_px_per_tick.map(([x, y]) => Math.hypot(x, y).toFixed(2));
+      $("motion").textContent =
+        "接缝像素差 " + s.mae.toFixed(2) + "　重心位移 (" +
+        s.offset_px.map((v) => v.toFixed(2)).join(", ") + ") px　重心速率 " +
+        speeds.join(" → ") + " px/逻辑帧。点击末张后按 → 查看首张。";
+    }
     function promptInfo(c) {
       return (
         c.job +
@@ -921,6 +989,7 @@
         data.size.join(" × ") +
         " px";
       $("note").textContent = curr.note || "";
+      showSeam(curr);
       const other = !!data.alts[key],
         select = $("old"),
         hasTake = Boolean(curr.job);
