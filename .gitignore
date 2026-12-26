@@ -40,10 +40,13 @@ models/
 *.mp4
 *.mov
 *.gif
+!examples/starbook/walk.gif
 *.png
 !examples/starbook/master.png
 !examples/starbook/boards/*.png
 !examples/starbook/art/*.png
+!examples/starbook/result/frames/*.png
+!examples/starbook/result/dusk_starbook.png
 *.jpg
 *.jpeg
 *.webp

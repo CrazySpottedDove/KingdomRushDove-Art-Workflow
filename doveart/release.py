@@ -1,6 +1,7 @@
 """Staging only. Never install or modify the user's plugin or game tree."""
 
 import math
+import shutil
 import struct
 import subprocess
 import tempfile
@@ -8,7 +9,8 @@ from pathlib import Path
 
 import numpy as np
 
-from .atlas import animation_lua, atlas_lua, restore
+from . import binary
+from .atlas import animation_lua, restore
 from .project import fresh, image, name, natural, read, require, sha, under, write
 
 
@@ -71,6 +73,14 @@ def compress(page, manifest, src, dest, block, tmp):
         "Invalid BC3",
     )
     desktop = validate_decoded(page, image(dds), manifest)
+    stats = {
+        "name": base,
+        "count": len(manifest["cells"]),
+        "page": list(page.size),
+        "bc3_error": desktop,
+    }
+    if block is None:
+        return stats
     subprocess.run(
         ["astcenc", "-cl", str(src), str(astc), block, "-thorough", "-j", "4", "-silent"], check=True
     )
@@ -88,25 +98,16 @@ def compress(page, manifest, src, dest, block, tmp):
     decoded = tmp / (base + "-decoded.png")
     subprocess.run(["astcenc", "-dl", str(astc), str(decoded), "-j", "4", "-silent"], check=True)
     mobile = validate_decoded(page, image(decoded), manifest)
-    return {
-        "name": base,
-        "count": len(manifest["cells"]),
-        "page": list(page.size),
-        "bc3_error": desktop,
-        "astc_error": mobile,
-    }
+    return {**stats, "astc_error": mobile}
 
 
-def stage(build, dest, engine, block="8x8"):
-    require(block in ("4x4", "8x8"), "Unsupported ASTC block")
-    build, engine, dest = [Path(p).resolve() for p in (build, engine, dest)]
-    require(
-        not dest.is_relative_to(engine) and not dest.is_relative_to(build),
-        "Stage outside the engine and build",
-    )
+def stage(build, dest, block="8x8"):
+    require(block in (None, "4x4", "8x8"), "Unsupported ASTC block")
+    if block is not None:
+        require(shutil.which("astcenc"), "Install astcenc for Android or use --desktop-only")
+    build, dest = Path(build).resolve(), Path(dest).resolve()
+    require(not dest.is_relative_to(build), "Stage outside the build")
     require(not dest.exists(), "Use an empty new destination")
-    compiler = engine / "scripts/compile_image_atlas.lua"
-    require(compiler.is_file(), f"Missing compiler at {compiler}")
     sources = [(build, *check_page(build))]
     if sources[0][1].get("effects"):
         layers = under(build, "effects")
@@ -123,25 +124,10 @@ def stage(build, dest, engine, block="8x8"):
         target = fresh(root / "assets/images")
         write(fresh(root / "data") / "animations.lua", lua)
         for folder, manifest, page in sources:
-            unit = manifest["name"]
             stats.append(compress(page, manifest, folder / manifest["image"], target, block, tmp))
-            source = tmp / (unit + ".lua")
-            write(source, atlas_lua(manifest, ".dds"))
-            subprocess.run(["luajit", str(compiler), str(tmp), source.name], cwd=engine, check=True)
-            for suffix, ext in [(".bin", ".dds"), (".abin", ".astc")]:
-                binary = tmp / (unit + suffix)
-                subprocess.run(
-                    [
-                        "luajit",
-                        str(Path(__file__).with_name("check_binary.lua").resolve()),
-                        str(source),
-                        str(binary),
-                        unit + ext,
-                    ],
-                    cwd=engine,
-                    check=True,
-                )
-                binary.rename(target / binary.name)
+            binary.save(target, manifest)
+            if block is not None:
+                binary.save(target, manifest, mobile=True)
         report = {
             "astc": block,
             "atlases": stats,

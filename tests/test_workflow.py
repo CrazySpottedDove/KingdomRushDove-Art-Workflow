@@ -1,4 +1,4 @@
-"""Exercise the public drawings without any network, GPU or model output."""
+"""Exercise the full public example offline, without a GPU or installed model weights."""
 
 import shutil
 import tempfile
@@ -7,9 +7,9 @@ from pathlib import Path
 
 from PIL import Image
 
-from doveart import atlas, h3, release, take
+from doveart import atlas, binary, h3, release, start, take, walk
 from doveart import project as p
-from doveart.cli import starter
+from doveart.cli import scale_value, starter
 from scripts import lock_layers
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,6 +59,115 @@ class Workflow(unittest.TestCase):
             )
             with self.assertRaises(FileExistsError):
                 p.normalize(src, dest, obj["size"], obj["anchor"], height=80)
+
+    def test_start_from_text_and_register_three_boards(self):
+        new = p.validate(start.starter("hero", "A white-haired mage.", three_views=True))
+        root = p.fresh(self.work / "art project")
+        start.write_briefs(root, new)
+        prompts = root / "prompts"
+        self.assertEqual({f.stem for f in prompts.iterdir()}, {"master", "side", "front", "back"})
+        for path in prompts.iterdir():
+            self.assertIn(new["look"], path.read_text())
+        for view, height, dx in [("side", 496, 3), ("front", 529, 5), ("back", 553, -6)]:
+            board = EXAMPLE / "boards" / (view + ".png")
+            sizing = {"height": 92} if view == "side" else {"scale": scale_value(f"92/{height}")}
+            scale = start.register(new, root, view, board, **sizing, offset=(dx, 0))
+            self.assertAlmostEqual(scale, 92 / height)
+            with self.assertRaisesRegex(ValueError, "already exists"):
+                start.register(new, root, view, board, height=92)
+        for key, rel in new["poses"].items():
+            self.assertEqual(
+                p.image(root / rel).tobytes(),
+                p.image(EXAMPLE / self.project["poses"][key]).tobytes(),
+                key,
+            )
+        for action in new["actions"]:
+            run = root / "jobs" / action
+            h3.prepare(new, root, action, run)
+            h3.check_job(new, root, run)
+
+    def test_replay_public_result_and_stage_desktop(self):
+        src = EXAMPLE / "result"
+        dest = self.work / "replay"
+        manifest, page = release.check_page(src)
+        atlas.build(self.project, EXAMPLE, dest, replay=src)
+        layout, rebuilt = release.check_page(dest)
+        self.assertEqual(page.tobytes(), rebuilt.tobytes())
+        for attr in ("cells", "clips", "page", "anchor", "trim"):
+            self.assertEqual(layout[attr], manifest[attr])
+        self.assertEqual(len(layout["cells"]), 36)
+        self.assertEqual(len(atlas.takes_for(self.project, EXAMPLE, [], replay=dest)), 3)
+        for fn in ("animations.lua", self.project["name"] + ".lua"):
+            self.assertEqual((src / fn).read_bytes(), (dest / fn).read_bytes())
+        desktop = self.work / "desktop"
+        report = p.read(release.stage(dest, desktop, block=None))
+        self.assertIsNone(report["astc"])
+        for key, digest in report["sha256"].items():
+            self.assertEqual(p.sha(desktop / key), digest)
+        png = desktop / "assets/images"
+        name = layout["name"]
+        binary.verify((png / (name + ".bin")).read_bytes(), layout, name + ".dds")
+        self.assertFalse((png / (name + ".astc")).exists())
+        with Image.open(EXAMPLE / "walk.gif") as gif:
+            self.assertEqual(gif.n_frames, 12)
+            self.assertEqual(
+                sum((gif.seek(i), gif.info["duration"])[1] for i in range(gif.n_frames)), 800
+            )
+
+    def test_walk_gif_uses_dove_timing(self):
+        dest = self.work / "walk.gif"
+        walk.export(EXAMPLE / "result", dest)
+        with Image.open(dest) as gif:
+            self.assertEqual(gif.n_frames, 12)
+            self.assertEqual(gif.info["loop"], 0)
+            self.assertEqual(
+                [(gif.seek(i), gif.info["duration"])[1] for i in range(12)], [70, 60, 70] * 4
+            )
+        with self.assertRaises(ValueError):
+            walk.export(EXAMPLE / "result", dest)
+        hold = [{"order": ["a", "a", "a", "b"]}, {"order": ["c", "d", "d", "d"]}]
+        self.assertEqual([ms for _, ms in walk.timings(hold)], [30, 70, 30])
+        with self.assertRaisesRegex(ValueError, "duration"):
+            list(walk.timings(hold + [{"order": ["e"]}]))
+
+    def test_replay_rejects_damaged_frames_or_wrong_project(self):
+        src = EXAMPLE / "result"
+        archive = self.work / "selected"
+        shutil.copytree(src / "frames", archive / "frames")
+        shutil.copyfile(src / "takes.json", archive / "takes.json")
+        self.project["actions"][BACK]["video"]["seed"] += 1
+        with self.assertRaisesRegex(ValueError, "Take no longer matches"):
+            atlas.build(self.project, EXAMPLE, self.work / "first", replay=archive)
+        self.project["actions"][BACK]["video"]["seed"] -= 1
+        next((archive / "frames").glob("*.png")).write_bytes(b"incomplete")
+        dest = self.work / "second"
+        with self.assertRaisesRegex(ValueError, "Changed drawing"):
+            atlas.build(self.project, EXAMPLE, dest, replay=archive)
+        self.assertFalse(dest.exists())
+
+    def test_krab_index_bytes_and_invalid_records(self):
+        layout = {
+            "cells": {"a": [1, 2, 3, 4]},
+            "page": [32, 64],
+            "trim": [5, 6, 3, 4],
+            "size": [16, 16],
+            "refScale": 0.5,
+        }
+        expected = bytes.fromhex(
+            "4b524142 01 01000000 0100 0500 612e646473 0100 61 0100 "
+            "0100 0200 0300 0400 2000 4000 0500 0600 0000003f 1000 1000 0000"
+        )
+        self.assertEqual(binary.encode(layout, "a.dds"), expected)
+        binary.verify(expected, layout, "a.dds")
+        for invalid in (
+            expected[:-1],
+            expected + b"x",
+            expected.replace(b"a.dds", b"b.dds"),
+            expected[:4] + bytes([2]) + expected[5:],
+            expected[:-2] + bytes([1, 0]),
+        ):
+            with self.assertRaises(ValueError):
+                binary.verify(invalid, layout, "a.dds")
 
     def test_boards_match_all_registered_guides(self):
         obj = self.project

@@ -1,6 +1,7 @@
 """Command line for preparing artwork, running H3, reviewing and packing sprites."""
 
 import argparse
+import math
 import subprocess
 import sys
 from pathlib import Path
@@ -9,7 +10,6 @@ from . import h3
 from .project import (
     check_lua,
     fresh,
-    name,
     normalize,
     poses_for,
     read,
@@ -19,42 +19,20 @@ from .project import (
     validate,
     write,
 )
+from .start import VIEWS, register, starter, write_briefs
 from .take import contact, sample
 
 
-def starter(unit, look):
-    poses = ["contact", "pass_far", "opposite", "pass_near"]
-    guides = list(map(list, zip([0, 9, 19, 29, 38], poses + poses[:1])))
-    return {
-        "name": name(unit),
-        "title": unit,
-        "size": [176, 168],
-        "anchor": [0.5, 0.23],
-        "ref_scale": 0.7111111283,
-        "look": look,
-        "poses": {k: f"art/{k}.png" for k in poses},
-        "storyboards": {"walkingRightLeft": [[i * 6, k] for i, k in enumerate(poses)]},
-        "actions": {
-            "walkingRightLeft": {
-                "title": "横向行走",
-                "numbers": list(range(2, 14)),
-                "ticks": [2] * 12,
-                "loop": True,
-                "velocity": [30, 0],
-                "video": {
-                    "length": 39,
-                    "guides": guides,
-                    "scale": 6,
-                    "seed": 319762,
-                    "motion": "Facing screen right, the character walks in place, taking exactly two steps in one "
-                    "continuous loop over {duration} seconds. The near foot starts in front and rolls heel "
-                    "to toe as the far foot lifts, passes and plants in front halfway through. The near foot "
-                    "then swings forward back to the opening stance. Arms counter-swing, the hips stay centered "
-                    "and the head rises a little on each passing pose.",
-                },
-            }
-        },
-    }
+def scale_value(text):
+    """Accept a decimal or an exact target/source height ratio."""
+    target, sep, source = text.partition("/")
+    try:
+        value = float(target) / (float(source) if sep else 1)
+    except (ValueError, ZeroDivisionError):
+        raise argparse.ArgumentTypeError("Expected a positive scale such as 0.25 or 92/496") from None
+    if not math.isfinite(value) or value <= 0:
+        raise argparse.ArgumentTypeError("Scale must be finite and positive")
+    return value
 
 
 def parser():
@@ -70,6 +48,18 @@ def parser():
     q = command("init", "start a 4-pose character project", "dest")
     q.add_argument("--name", required=True)
     q.add_argument("--look", required=True, help="English character description")
+    q.add_argument(
+        "--three-views",
+        action="store_true",
+        help="start a side, front and back walk with image prompts",
+    )
+    q = command("board", "split and register a 2x2 walk board", "project")
+    q.add_argument("view", choices=list(VIEWS))
+    q.add_argument("src", type=Path)
+    mode = q.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--height", type=int)
+    mode.add_argument("--scale", type=scale_value, help="positive decimal or ratio, e.g. 92/496")
+    q.add_argument("--offset", nargs=2, type=int, default=[0, 0], metavar=("X", "Y"))
     q = command("split", "cut a transparent guide sheet in row order", "src", "dest")
     q.add_argument("--columns", type=int, default=2)
     q.add_argument("--poses", nargs="+", required=True)
@@ -77,7 +67,7 @@ def parser():
     q.add_argument("pose", help="output pose ID from the project's poses table")
     mode = q.add_mutually_exclusive_group(required=True)
     mode.add_argument("--height", type=int)
-    mode.add_argument("--scale", type=float)
+    mode.add_argument("--scale", type=scale_value, help="positive decimal or ratio, e.g. 92/496")
     q.add_argument("--offset", nargs=2, type=int, default=[0, 0], metavar=("X", "Y"))
     q = command("check", "check artwork, guide plates, timing and optional static Lua table", "project")
     q.add_argument("--lua", type=Path)
@@ -103,36 +93,53 @@ def parser():
     mode.add_argument(
         "--keep-originals", action="store_true", help="use reference art for missing takes"
     )
-    q.add_argument("--take", type=Path, action="append", default=[], help="repeat for each action")
+    input_group = q.add_mutually_exclusive_group()
+    input_group.add_argument(
+        "--take", type=Path, action="append", default=[], help="repeat for each action"
+    )
+    input_group.add_argument("--replay", type=Path, help="rebuild from prior frames and takes.json")
     q.add_argument(
         "--compare", type=Path, action="append", default=[], help="optional alternate take for preview"
     )
+    q = command("walk-gif", "export a synced three-direction walk preview", "build", "out")
+    q.add_argument("--font", type=Path, help="optional font for the project title and action names")
     q = command("release", "stage DDS, ASTC and engine binaries in a new directory", "build", "dest")
-    q.add_argument("--engine", type=Path, required=True)
-    q.add_argument("--block", choices=["8x8", "4x4"], default="8x8")
+    target = q.add_mutually_exclusive_group()
+    target.add_argument("--desktop-only", action="store_true", help="export DDS/BIN without astcenc")
+    target.add_argument("--block", choices=["8x8", "4x4"], default="8x8")
     return p
 
 
 def execute(args):
     cmd = args.cmd
     if cmd == "init":
-        project = validate(starter(args.name, args.look))
+        project = validate(starter(args.name, args.look, args.three_views))
         fresh(args.dest)
         write(args.dest / "character.json", project)
-        print(args.dest / "character.json")
+        write_briefs(args.dest, project)
+        print(args.dest / "character.json", args.dest / "prompts")
         return
     if cmd == "split":
         split(args.src, args.dest, args.columns, args.poses)
         print(len(args.poses), "guide poses")
         return
+    if cmd == "walk-gif":
+        from .walk import export
+
+        export(args.build, args.out, args.font)
+        print(args.out)
+        return
     if cmd == "release":
         from .release import stage
 
-        print(stage(args.build, args.dest, args.engine, args.block))
+        print(stage(args.build, args.dest, None if args.desktop_only else args.block))
         return
     root = args.project.resolve().parent
     project = validate(read(args.project))
-    if cmd == "fit":
+    if cmd == "board":
+        scale = register(project, root, args.view, args.src, args.height, args.scale, args.offset)
+        print(f"{args.view}  4 registered poses  --scale {scale}")
+    elif cmd == "fit":
         from .project import under
 
         dst = under(root, project["poses"][args.pose])
@@ -188,7 +195,14 @@ def execute(args):
         from .atlas import build
 
         result = build(
-            project, root, args.dest, args.take, args.originals, args.keep_originals, args.compare
+            project,
+            root,
+            args.dest,
+            args.take,
+            args.originals,
+            args.keep_originals,
+            args.compare,
+            args.replay,
         )
         print(f"{len(result['cells'])} drawings  {args.dest / 'index.html'}")
 

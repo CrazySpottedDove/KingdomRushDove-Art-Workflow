@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kingdomrushdove-art"
-version = "0.1.0"
+version = "0.2.0"
 description = "Create, review and pack original battle sprites for KingdomRushDove plugins"
 readme = "README.md"
 requires-python = ">=3.11"

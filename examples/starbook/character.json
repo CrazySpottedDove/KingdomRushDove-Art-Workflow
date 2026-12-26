@@ -192,33 +192,25 @@
         -22
       ],
       "video": {
-        "length": 39,
+        "length": 22,
         "guides": [
           [
             0,
             "back_right_contact"
           ],
           [
-            9,
-            "back_left_pass"
-          ],
-          [
-            19,
+            11,
             "back_left_contact"
           ],
           [
-            29,
-            "back_right_pass"
-          ],
-          [
-            38,
+            21,
             "back_right_contact"
           ]
         ],
         "scale": 6,
-        "seed": 695208,
+        "seed": 839003,
         "steps": 4,
-        "motion": "The camera follows from directly behind at a fixed distance. She walks away in place over {duration} seconds. Two small even alternating steps, one heel rolling off the ground while the other foot takes her weight. Her body dips softly twice. The hair falls straight down and the tips bounce just above her belt with her head. The dragon tail moves independently, following the slight sway of her hips with a little delay. Its broad base stays low on the skirt and its curled tip traces a shallow arc on the right side of the frame. The dark contour between the hair and the dragon tail stays clear. The open book nods slightly on the left. She remains fully rear-facing.",
+        "motion": "From behind she takes two lively, light-footed steps away in place over {duration} seconds. A jaunty walk, weight clearly shifting over the supporting foot. First the left shoulder swings back, then the right. On each step the head dips and tilts to one side, both horns moving together. Her layered white hair swishes out past each shoulder in turn. The little dress flares and settles. Her two round heels stay visible beneath the hem, stepping alternately. The chubby white dragon tail holds its crescent curl out to the right at belt height. The floating open book on the left rises and dips, following her with a slight delay. Her back faces us at a constant distance.",
         "look": "Seen from behind, two small white horns rise above the mage's white hair. Three pointed locks of hair hang straight down from the head, ending in a complete dark outline just above the waist. Below them a single thick white dragon tail starts at the lower back over the white and gold skirt, sweeps out to screen right and curls upward into a pointed tip. The tail has its own bold dark outline, separate from the hair above. Two short peach heels under the scalloped hem. An open book with ivory pages floats in a clear gap to screen left."
       }
     }

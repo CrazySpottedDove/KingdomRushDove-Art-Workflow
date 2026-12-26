@@ -117,7 +117,7 @@ def matte(frame, canvas, violet=False, *, size, key="green"):
 
 
 def despill(body):
-    """Optional Twilight correction for green-screen H3 clips, before restoring the clean shadow.
+    """Optional spill correction for green-screen H3 clips, before restoring the clean shadow.
 
     Derived from the 6× side, front and back walking guides. On their translucent
     contours H3 adds ~8/255 green and loses ~7/255 blue. Opaque highlights instead
@@ -179,7 +179,7 @@ def recover(project, root, action, index, raw, canvas):
     key = video.get("key", "green")
     body, meta = matte(raw, canvas, video.get("violet_fx", False), size=tuple(project["size"]), key=key)
     require(meta["edge_pixels"] == 0, "Character touches the edge of the video")
-    if video.get("grade") == "twilight":
+    if video.get("grade") == "despill":
         body = despill(body)
     reference = clip.get("reference", [])
     pose = reference[index] if reference else video.get("shadow")
@@ -201,10 +201,10 @@ def canvas_for(project, root, action, poses):
     video = clip["video"]
     key = video.get("key", "green")
     require(key in ("blue", "green"), "Use green or blue")
-    require(video.get("grade") in (None, "twilight"), "Unknown grade")
+    require(video.get("grade") in (None, "despill"), "Unknown grade")
     require(
         key == "green" or not (video.get("grade") or video.get("violet_fx")),
-        "Twilight color correction and violet FX require green",
+        "Edge color correction and violet FX require green",
     )
     keys = dict.fromkeys([p for _, p in video["guides"]] + clip.get("reference", []))
     bodies = {k: isolate(project, root, k, poses[k]) for k in keys}

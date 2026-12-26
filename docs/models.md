@@ -1,6 +1,6 @@
 # 在本地运行 MiniMax H3
 
-先阅读 [MiniMax H3 模型页](https://huggingface.co/MiniMaxAI/MiniMax-H3) 与 [许可和可接受使用条款](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE)。其中第 V.4 条涉及模型和生成结果的地域限制。使用、展示或分发前请核对适用范围。此仓库只提供部署脚本与链接。
+先阅读 [MiniMax H3 模型页](https://huggingface.co/MiniMaxAI/MiniMax-H3) 与 [许可和可接受使用条款](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE)。其中第 V.4 条涉及模型和生成结果的地域限制。使用、展示或分发前请核对适用范围。本仓库提供模型网址与部署脚本，权重需另行下载。
 
 ## 四个模型文件
 
@@ -26,7 +26,6 @@
 在工作流仓库根目录操作。先准备 Bash、curl、tar、GNU coreutils、aria2c、可创建 venv 的 `python3.12`。此脚本面向上述 Linux 环境，Windows 用户在 WSL 内执行。默认位置为 `$XDG_CACHE_HOME/kingdomrushdove-art/h3`，未设置缓存目录时在用户主目录的 `.cache` 下。可指定其他绝对路径。
 
 ```bash
-export DOVE_H3_HOME="$HOME/.cache/kingdomrushdove-art/h3"
 bash scripts/setup.sh urls
 bash scripts/setup.sh hf
 bash scripts/setup.sh check
@@ -37,7 +36,7 @@ bash scripts/serve.sh
 - 手动下载时保持文件名和表中的目录，再运行安装与 `check`。中断后使用同一缓存重新运行相同命令，保留对应的 `.aria2` 文件。安装脚本检查 ComfyUI 压缩包、Python 依赖和 CUDA 可用性。`check` 复查依赖、运行时入口和四个 SHA-256。
 - `serve.sh` 只监听 `127.0.0.1:8813`，关闭第三方节点、自动拉取模型和浏览器自启。等待日志中显示本机地址。用另一个终端运行 `curl --fail -s http://127.0.0.1:8813/api/system_stats` 验证。服务终端按 Ctrl+C 停止。
 
-另一个终端也要设置相同的 `DOVE_H3_HOME` 和端口。若有本地服务占用端口，两边都设 `H3_PORT`。`H3_RESERVE` 可调整服务预留显存，默认 0.8 GB。按 [实操手册](workflow.md) 激活工具环境后提交。
+使用默认缓存时无需设置路径。若改用其他缓存，两个终端都要设置相同的 `DOVE_H3_HOME`。若有本地服务占用端口，两边都设 `H3_PORT`。`H3_RESERVE` 可调整服务预留显存，默认 0.8 GB。按 [实操手册](workflow.md) 激活工具环境后提交。
 
 ## 常见问题
 

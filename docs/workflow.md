@@ -1,10 +1,18 @@
-# 从角色设定到 Dove 行走图集
+# 从一句设定到可交付的 Dove 图集
 
-这里有两条入口。想先跑通全流程，用仓库自带的[星书法师](../examples/starbook/character.json)，从第 1 节直接跳到第 3 节。要画自己的角色，按第 2 节先做四张走姿。维护老角色时另看第 7 节。
+只看效果时打开 [三向动图](../examples/starbook/walk.gif)，或下载仓库后双击 `examples/starbook/result/index.html`。要亲手跑通，先安装工具，然后选一个起点。
 
-## 1　安装工具
+| 手上有什么 | 从哪里开始 | 额外准备 |
+| --- | --- | --- |
+| 只有文字设定 | 第 2 节，用提示词画母稿和三张走姿板 | 图像模型或画师 |
+| 已画好的透明走姿板 | 第 2 节先建工程，再到第 3 节切板 | 无 |
+| 想用示例试 H3 | 第 4 节，选示例工程 | 第 5 节下载模型 |
+| 同一镜头的全套视频帧 | 第 4 节规划，再用第 5 节的导入 | 连续编号的 PNG |
+| 只想复现已发布的图集 | 第 1 节 | 无 |
 
-在仓库根目录用 Bash 执行。工具的虚拟环境与 H3 服务环境分开。检查、切板、预演、规划、导入已有 PNG 和打包图集都能在 CPU 上完成。
+## 1　安装和离线重建
+
+以下命令使用 Linux 或 WSL 的 Bash，在仓库根目录执行。需要能创建虚拟环境的 Python 3.11 或更高版本。命令中的 `work` 是本次练习新建的输出目录，可以改名。工具会保护已存在的工作成果，重做时选一个新路径。
 
 ```bash
 python3 -m venv .venv
@@ -14,120 +22,162 @@ doveart --help
 python -m unittest discover -s tests -v
 ```
 
-需要 Python 3.11 或更新版本。预览 MP4 需要 FFmpeg、libx264 和 ffprobe。对照游戏动画表需要 LuaJIT。压缩出包还需 astcenc 和本体源码。每次尝试用新目录，保留通过的母稿、工程和原视频。
-
-## 2　画自己的角色
-
-1. 先写清角色在战场里的身份、大小、持物、移动方式和必要动作。找两三个同屏单位作比例参照。只画这次要用的动作。普通人形先确认留白脸、团块手、头身比例、配色和服装剪影。
-2. 将[母稿提示词](../skills/kingdomrushdove-art/references/prompts.md)交给图像模型。保留一张有透明通道的全身 PNG，先缩到战场尺寸看辨识度。母稿通过再生成同一角色的关键姿势。保留参考图、实际输入顺序和原始提示词。
-3. 横走用 2 × 2 透明整板，每格四周留空。按行放近脚落地、远脚经过、远脚落地、近脚经过。保持同一视角、身高和脚线。角色有长发和龙尾时，标清发梢、尾根各自连到哪里。道具与身体间要有清晰的负空间。见[造型检查表](../skills/kingdomrushdove-art/references/art.md)。
-
-下面用已提供的横向整板演练。换图时修改 `board` 和 `--look`，在 `character.json` 里按角色需要调整尺寸、锚点、时序和动作描述。
+下面是可选的离线练习。只使用随仓库提供的工程、透明原帧和选帧记录。安装依赖后无需联网、GPU 或游戏文件。
 
 ```bash
-board=examples/starbook/boards/side.png
-doveart init work/apprentice --name apprentice \
-  --look "A tiny horned mage with a blank face, a white and gold dress, a white dragon tail and a floating navy book."
-project=work/apprentice/character.json
-doveart split "$board" work/cells --columns 2 \
-  --poses contact pass_far opposite pass_near
-doveart fit "$project" work/cells/contact.png contact --height 92 --offset 3 0
+doveart build examples/starbook/character.json work/offline --replay examples/starbook/result
+doveart walk-gif work/offline work/offline.gif
+doveart release work/offline work/offline_pc --desktop-only
 ```
 
-第一张的 `fit` 命令会打印 `--scale`。整板使用同一个系数，避免每张按高度重新缩放，抹去迈步时的起伏。这张横向板用 `92 / 496`。另外两张整板各有自己的绘制尺寸。
+打开 `work/offline/index.html`，检查三向动作。`work/offline` 中的 PNG 和 Lua 是重建的无损图集与动画表，`work/offline_pc` 中是压缩纹理和二进制索引。要自己生成新动作，继续往下走。
+
+## 2　从文字到战场母稿
+
+本例的造型设定是一位白发双角的小法师，穿白金裙，腰后长出卷起的白色龙尾，身边悬浮一本深蓝星书。她在战场上约 65 像素高，只做三向行走。新角色换掉 `--look` 里的英文外观描述和 `unit` 代号即可。用字母开头的英文代号，后续命令在同一终端继续执行。
 
 ```bash
-scale=$(python -c 'print(92/496)')
-for pose in pass_far opposite pass_near; do
-  doveart fit "$project" "work/cells/$pose.png" "$pose" --scale "$scale" --offset 3 0
-done
-doveart check "$project"
-doveart preview "$project" work/apprentice.html
+unit=hero
+root="work/$unit"
+project="$root/character.json"
+doveart init "$root" --name "$unit" --three-views \
+  --look "A tiny mage with white hair, two white horns, a blank peach face, a white capelet and a gold-edged scalloped white dress. One thick white dragon tail curls up from the lower back. An open navy spellbook with a gold star floats beside her left shoulder."
 ```
 
-`init` 只建横向骨架。制作三向时，按[完整工程](../examples/starbook/character.json)补全 `poses`、`actions` 和 `storyboards`，再按各向的姿势名切板。该工程的画布为 192 × 168，脚底锚点为 `[0.5, 0.25]`。以下数值仅适用于随附的三张整板。
+`init` 创建 `character.json`、`boards/` 和 `prompts/`。它写出四份可直接复制的绘图提示词。绘图环节使用能输出透明 PNG 的图像模型或由画师完成。没有参考图也能从文字开始。想先用现成图练习，跳到第 3 节。
 
-| 整板 | 四格的名字前缀 | 同板比例 | 对齐偏移 X、Y | 动作 |
-| --- | --- | --- | --- | --- |
-| [横向](../examples/starbook/boards/side.png) | `side_` | 92 / 496 | 3, 0 | `walkingRightLeft` |
-| [正面](../examples/starbook/boards/front.png) | `front_` | 92 / 529 | 5, 0 | `walkingDown` |
-| [背面](../examples/starbook/boards/back.png) | `back_` | 92 / 553 | -6, 0 | `walkingUp` |
+1. **战斗母稿**　把 `prompts/master.txt` 交给图像模型。有身份参考时一起附上，并注明要保留的衣装、道具与配色。只要一个完整的透明小人，保存为 `master.png`，放在工程的 `character.json` 旁。缩到战场尺寸，先看剪影、头身比、空白脸和团块手，再看衣长和道具位置。参照[示例母稿](../examples/starbook/master.png)与[造型检查表](../skills/kingdomrushdove-art/references/art.md)。
+2. **三个方向**　确认母稿后，每次附同一张母稿，分别使用 `prompts/side.txt`、`front.txt` 和 `back.txt`。每次生成一张 2 × 2 透明整板，存为 `boards/side.png`、`boards/front.png`、`boards/back.png`。四格按行依次为角色自己的右脚落地、左脚经过、左脚落地、右脚经过。每格四周留透明间隔，物件也要完整。查看[可直接使用的 KR 提示词](../skills/kingdomrushdove-art/references/prompts.md)。
+3. **复核动作**　同一板上镜头、光源和标尺一致。看横向时检查衣摆遮挡与两腿的肤色。正面和背面要读得出重心换边、上身起伏和衣摆跟随。背向白发止于腰带上方，独立的龙尾从腰后伸出。书在角色自身左侧，正视时出现在画面右边，背视时在画面左边。保留通过的原始整板、输入顺序与实际提示词。
 
-每向的后缀按行依次为 `right_contact`、`left_pass`、`left_contact`、`right_pass`。脚的名称以角色自身为准。`fit` 按不透明区域外接框的底边对齐。遇到拖地披风、低垂尾巴或跳起的双脚，应用 `--offset` 以真实支撑点为准。核准前逐格对照脚线。
+## 3　切板和脚底对齐
 
-## 3　预演和规划三向镜头
-
-从这里开始统一使用仓库示例。新工程自行替换 `project` 和动作名。`work/` 是忽略提交的本地目录。
+已有自己的三张整板时，直接用下面的 `board` 命令。如果还没画图，先用这一条命令复制示例图到刚建好的**空**工程。
 
 ```bash
+cp -n examples/starbook/master.png "$root/"
+cp -n examples/starbook/boards/*.png "$root/boards/"
+```
+
+三向分别定标。`--height 92` 用第一格估算缩放系数，整板四格共用，保留角色迈步时的自然起伏。`--offset X Y` 单位为原画布像素，正值向右、向下。下面的比例和偏移只适用于示例的三张板，新图从 `--height 92 --offset 0 0` 开始。
+
+```bash
+doveart board "$project" side  "$root/boards/side.png"  --scale 92/496 --offset 3 0
+doveart board "$project" front "$root/boards/front.png" --scale 92/529 --offset 5 0
+doveart board "$project" back  "$root/boards/back.png"  --scale 92/553 --offset -6 0
+```
+
+检查 `art/` 下的 12 张透明 PNG。`--scale` 接受分数或小数。示例按各向选定的基准身高锁定标尺，和用第一格自动测量可能相差一个像素。支撑脚的脚底应落在锚点线上。若拖尾或披风低于脚底，或四格需要单独校正，可用 `doveart split --help` 与 `doveart fit --help` 分格处理，仍沿用整板比例。
+
+编辑 `character.json`，在各动作的 `video.motion` 写清步态和时间。在 `video.look` 中可单独写该方向能看见的部件，覆盖通用的 `look`。例如背向只描述后脑、后衣摆、尾根和翻开的书页。参照[完整示例工程](../examples/starbook/character.json)和[字段说明](project.md)。
+
+## 4　按游戏时钟看关键姿势，再规划生成
+
+延续自己的工程时保留之前的 `project` 和 `unit`。**只跑仓库示例时**才执行下面两行。
+
+```bash
+unit=starbook
 project=examples/starbook/character.json
-doveart check "$project"
-doveart preview "$project" work/starbook_poses.html
-doveart plan "$project" walkingRightLeft work/jobs/starbook_side01
-doveart plan "$project" walkingDown      work/jobs/starbook_front01
-doveart plan "$project" walkingUp        work/jobs/starbook_back01
 ```
 
-- 打开 `work/starbook_poses.html`。每向四张关键姿势从逻辑帧 0、6、12、18 起播，共 24 帧，按每秒 30 帧看一轮 0.8 秒的节奏。侧面看裙摆遮挡与小步幅，背面看金腰带上下的发梢、尾根与书是否分离。
-- 每个任务的 `input/` 保存带色底的引导图。`job.json` 保存尺寸、动作时序、种子、引导时点和输入摘要。`prompt.txt` 是实际提示词，`api.json` 是 ComfyUI 的 API 节点图。检查描述是否对应当前朝向，尤其是手、书和尾巴在画面哪一侧。
-- 本例每向有 39 个视频帧，从 0 数到 38。第 0、9、19、29、38 帧依次引导，末尾复用首姿势。H3 的视频时间与 Dove 的动作时间分别记录。角色在固定镜头里原地交替迈两步。参见[动作说明](../skills/kingdomrushdove-art/references/motion.md)。
+任务名要在本地 H3 缓存里唯一。新一轮修改把 `01` 换成 `02` 即可。
 
-## 4　先看完整输出
+```bash
+tag="${unit}_01"
+work="work/$tag"
+job="$work/jobs/$tag"
+doveart check "$project"
+doveart preview "$project" "$work/poses.html"
+doveart plan "$project" walkingRightLeft "${job}_side"
+doveart plan "$project" walkingDown      "${job}_front"
+doveart plan "$project" walkingUp        "${job}_back"
+```
 
-按[部署手册](models.md)在独立终端启动本机 ComfyUI。工具终端设置相同的 `DOVE_H3_HOME`，默认部署时可以省略。确认姿势与提示词后依次生成。已有同一镜头的无损序列时见下方导入方法。
+- 打开 `poses.html`。示例四个姿势从逻辑帧 0、6、12、18 起播。一轮共 24 帧，按每秒 30 个逻辑帧播放为 0.8 秒。四格预演用于检查姿态、朝向和脚线。
+- 每个任务中的 `input/` 是色底引导图。`job.json` 记录镜头尺寸、游戏时序、种子和引导位置，`prompt.txt` 是实际提示词，`api.json` 是 ComfyUI 节点图。生成前确认角色和背景色不冲突，漂浮物与身体之间留有空隙。
+- 默认视频引导在第 0、9、19、29、38 帧，最后重复第一姿势。H3 的源片时长和游戏播放时长可以不同。碰到上身僵住、换脚突然跳变，试着只保留两次落脚和结尾，或只约束首尾。示例的背面采用 22 帧镜头，只在第 0、11、21 帧引导。每次只重做有问题的方向。详见[动作与选帧](../skills/kingdomrushdove-art/references/motion.md)。
+
+## 5　生成并查看 H3 原片
+
+只在需要新视频时安装 H3。在仓库根目录另开一个终端，按[模型清单和部署手册](models.md)准备 Python 3.12、NVIDIA 环境及下载工具。下面的第一条命令会安装服务并下载约 36.44 GB 的模型。已部署可直接启动。缓存会自动创建，使用自定义 `DOVE_H3_HOME` 时请在两个终端保持一致。
+
+```bash
+bash scripts/setup.sh hf
+bash scripts/serve.sh
+```
+
+等本地服务就绪，返回保留了 `project`、`work` 和 `job` 的工具终端。MP4 预览需要 FFmpeg、libx264 和 ffprobe，只导出无损包可去掉 `--mp4`。一次提交一个方向。
 
 ```bash
 for view in side front back; do
-  run="work/jobs/starbook_${view}01"
+  run="${job}_$view"
   doveart render "$project" "$run" --timeout 3600 || break
-  doveart raw "$project" "$run" "work/raw/$view" --mp4 || break
-  doveart contact "$project" "$run" "work/$view.png" || break
+  doveart raw "$project" "$run" "$work/raw/$view" --mp4 || break
+  doveart contact "$project" "$run" "$work/$view.png" || break
 done
 ```
 
-打开 `work/raw/back/starbook_back01.mp4` 查看完整绿底视频。共 39 帧，24 fps，约 1.625 秒。MP4 为静音压缩预览。**同目录 ZIP 保存每一张无损 PNG**，逐张与视频记录核验字节，`raw.json` 列出文件名、来源和摘要。不需要 MP4 时去掉 `--mp4`。`work/back.png` 是全帧编号图，星号标出引导位置。
+先看 `raw/back/` 里的完整绿底 MP4。示例横向和正面各 39 帧，背面 22 帧。源片每秒 24 帧，时长分别为 1.625 秒和约 0.92 秒。**同目录 ZIP 保存每一张无损 PNG**，逐张核验字节，`raw.json` 列出来源和摘要。返回上层看 `back.png` 全帧编号图，星号标出引导帧。先判断原片是否有完整的两步、换重心和回到起点，再选帧。
 
-同一任务已完成时，`render` 只核对原帧。超时可对保留 `prompt_id.txt` 的同一任务再次运行 `render`。重做镜头时改工程中的描述、引导或种子，重新 `plan` 到新名字。输出名在服务缓存中也必须唯一。不要就地改任务文件或任意重命名任务目录。
+已经完成的 `render` 再次执行只核对原片。查询超时可保留 `prompt_id.txt` 重跑相同命令。若要换种子、动作或引导，改工程后用新任务名重新 `plan`，保留前一次的选帧作对照。不要手改任务文件或重命名已规划的任务目录。
 
-**可选的手动导入**　将另一次同配置解码出的 PNG 序列单独放在 `work/decoded_back/`，保持单一前缀、等宽连续编号、相同尺寸和帧数。以下命令替代这个镜头的 `render`，后续把任务路径改为 `work/jobs/import_back01`。导入记录会标记为 `manual`，不验证外部图像的生成过程。
+### 已有视频帧时导入
+
+如果有同一配置、同一镜头解码出的 PNG，在空目录下放置单一前缀、等宽连续编号、相同画幅与帧数的图片。例如 `work/decoded_back/`。用下面的命令代替该方向的 `render`，接着正常运行 `raw`、`contact` 和 `take`。记录中的 `manual` 表示外部导入，无法验证其生成过程。
 
 ```bash
-doveart plan "$project" walkingUp work/jobs/import_back01
-doveart ingest "$project" work/jobs/import_back01 work/decoded_back
-doveart raw "$project" work/jobs/import_back01 work/raw/import_back
+doveart ingest "$project" "${job}_back" work/decoded_back
 ```
 
-## 5　按步态挑帧
+## 6　按步态选帧并制作图集
 
-先看两次落脚、两次交错，再选过渡。一段视频取一个完整周期，避免同时取相同的首尾姿势。下列编号来自随附工程的一次实测，**从 0 开始**。硬件、环境或随机种子变化都可能改变步点。请根据本次的编号图和实际播放修改选择。
+先定两次落脚、两次经过，再补中间过渡。不要把相同的首尾姿势都选进循环。编号从 **0** 开始。下面是仓库成片实际使用的选择。自己生成时需根据这一轮编号图修改，换模型版本、硬件或随机种子都可能改变步点。
 
 ```bash
-doveart take "$project" work/jobs/starbook_side01 work/takes/side \
+doveart take "$project" "${job}_side" "$work/takes/side" \
   --frames 0 5 7 10 13 15 19 21 23 26 28 31
-doveart take "$project" work/jobs/starbook_front01 work/takes/front \
+doveart take "$project" "${job}_front" "$work/takes/front" \
   --frames 0 6 9 11 13 15 19 22 26 30 32 35
-doveart take "$project" work/jobs/starbook_back01 work/takes/back \
-  --frames 0 3 5 6 10 15 19 21 22 23 27 32
-doveart build "$project" work/review \
-  --take work/takes/side --take work/takes/front --take work/takes/back
+doveart take "$project" "${job}_back" "$work/takes/back" \
+  --frames 0 2 4 6 8 9 11 12 14 15 18 19
+doveart build "$project" "$work/review" \
+  --take "$work/takes/side" --take "$work/takes/front" --take "$work/takes/back"
 ```
 
-`take` 从无损序列读取实际画面，按固定画幅抠底并还原到透明画布。每段的 `take.json` 保留原帧号、引导、提示词、画面摘要和相邻差异。`next_mae` 较大时查看对应两幅和循环接缝，结合运动决定是否换帧。
+`take` 抠掉色底，把选中的真实画面还原到统一的透明画布。每段的 `take.json` 记录原帧号、引导、提示词、画面摘要和相邻差异。`next_mae` 较大时注意对应画面和循环接缝。
 
-打开 `work/review/index.html`，左侧看关键姿势或原画，右侧看选帧。按真实速度、原比例、慢速和单步分别检查。看支撑脚是否滑动、两腿是否突然变色、衣摆覆盖和头身比例是否稳定、发尾与龙尾是否黏合、书是否闪烁。可把 `#walkingUp` 加在地址末尾直接看背向。要比较另一次选帧，换新输出目录并在 `build` 末尾追加 `--compare work/takes/back_alt`。备选仅参与预览。两个版本的画布、角色和游戏时序保持相同。
+打开 `review/index.html` 看左边的关键姿势与右边的成片。先用真实速度和游戏比例判断重心、步幅与姿态，再慢放检查脚底滑动、衣摆穿插、发梢和尾巴黏连、书本闪烁。地址末尾加 `#walkingUp` 直达背向。比较新旧版本可在另一次 `build` 中追加 `--compare` 和备选的选帧目录，备选只进入预览。两者需使用相同画布和游戏时序。
 
-## 6　验收与暂存
+`review/frames/` 保存透明帧。`build` 会从图集按坐标裁出每张画，还原原尺寸并逐像素比对。`manifest.json` 记录画布、锚点、裁切、顺序和校验信息。`takes.json` 汇总选帧。保留工程和成片文件夹就能像第 1 节一样离线重建，重新挑帧还需保留原片与对应的任务记录。
 
-`work/review/frames/` 中有 36 张 192 × 168 的 RGBA 图。本次循环每向 12 张，每张停 2 个游戏逻辑帧。`dusk_starbook.png` 和 `dusk_starbook.lua` 是无损图集与坐标。`manifest.json` 写明画布、裁切、帧顺序、锚点和校验信息。`animations.lua` 只含三个行走动作。`build` 会从图集反切复原每张原尺寸图，逐像素比对。
+### 导出三向对比动图
+
+三个行走动作的逻辑时长相同时，可以导出首页同款的循环 GIF。工具按游戏时钟对齐三个方向，合并连续重复的画面，用同一脚点同时显示放大图和战场尺寸。
 
 ```bash
-doveart check "$project" --lua work/review/animations.lua
-doveart release work/review work/stage --engine "$HOME/KingdomRushDove" --block 8x8
+doveart walk-gif "$work/review" "$work/walk.gif"
 ```
 
-`release` 用提供的本体目录里的 `scripts/compile_image_atlas.lua` 编译索引，复核 BIN、ABIN 和纹理解码，向新的 `work/stage/` 写入 `assets/images/`、`data/animations.lua` 和 `checks.json`。桌面为 BC3/DDS，安卓默认 ASTC 8×8。纹理压缩有损，仍需看实际效果。暂存目录放在本体和构建目录外。只制作样片时可止于离线预览。正式接入前查看[接入说明](../skills/kingdomrushdove-art/references/dove.md)，核对整角动作、图集注册、锚点、速度和命中，按键合并动画表。工具不会自动安装。
+默认使用内置字体和英文方向名，无需字体包。追加 `--font` 和一个支持中文的 TTF、OTF 或 TTC 文件路径可读取工程与动作的标题。示例使用 Noto Sans CJK Medium。不同字体只影响标注。
 
-## 7　维护已有动作
+## 7　交付给游戏项目
+
+桌面版只需已安装的工具。下面的命令生成桌面 DDS、BIN、动画表和校验记录。
+
+```bash
+doveart release "$work/review" "$work/desktop" --desktop-only
+```
+
+同时需要安卓包时安装 `astcenc` 并确保命令可用，另选新的输出目录。需要额外核对动画表时安装 LuaJIT，仅对可信的本地表执行最后一条命令。
+
+```bash
+doveart release "$work/review" "$work/stage" --block 8x8
+doveart check "$project" --lua "$work/review/animations.lua"
+```
+
+`release` 自带二进制索引写入与读取验证，导出 `assets/images/`、`data/animations.lua` 和 `checks.json`。纹理压缩有损，桌面使用 BC3，安卓使用 ASTC 8×8。暂存目录可交给接入人员。工具不启动游戏、不安装资源。示例只含行走，正式使用前按[接入检查](../skills/kingdomrushdove-art/references/dove.md)核对目标角色需要的其他动作，按键合并动画表。
+
+## 8　维护已有动作
 
 1. 找原始透明逐帧稿、图集的原始画布信息和可信静态 Lua 表。按实际播放顺序列出 `numbers` 与 `ticks`，不要用文件排序推测动作。用 `source` 表示直接使用原画的动作，用 `video` 加 `reference` 表示有全套旧画且希望重做的动作。字段见[工程格式](project.md)。
 2. `doveart check old/character.json --lua old/animations.lua` 逐逻辑帧比对。`doveart build old/character.json work/before --originals` 检查完整旧版。指定 `--take` 并搭配 `--keep-originals` 可暂时保留其余已有动作。只有四张关键姿势的新角色没有整套旧画，先用 `preview` 查看。

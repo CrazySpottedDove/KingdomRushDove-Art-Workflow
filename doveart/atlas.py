@@ -108,10 +108,16 @@ def animation_lua(*manifests):
     return "\n".join([*lines, "}", ""])
 
 
-def takes_for(project, root, paths, *, optional_video=False):
+def takes_for(project, root, paths, *, optional_video=False, replay=None):
     takes = {}
-    for path in paths:
-        meta = read(path / "take.json")
+    require(not (paths and replay is not None), "Choose --take or --replay")
+    if replay is None:
+        sources = [(path, read(path / "take.json")) for path in paths]
+    else:
+        records = read(under(replay, "takes.json"))
+        require(isinstance(records, list) and records, "Empty selection archive")
+        sources = [(under(replay, "frames"), meta) for meta in records]
+    for path, meta in sources:
         a = meta["action"]
         clip = project["actions"][a]
         require(a not in takes and "video" in clip, f"Unexpected or duplicate take for {a}")
@@ -311,17 +317,25 @@ def emit(project, dest, drawings, clips):
     return page, layout
 
 
-def build(project, root, dest, paths=(), originals=False, keep=False, compare=()):
+def build(project, root, dest, paths=(), originals=False, keep=False, compare=(), replay=None):
     from .viewer import preview
 
-    require(not originals or not (paths or compare), "Use --originals alone")
-    takes = takes_for(project, root, paths)
+    require(not originals or not (paths or compare or replay), "Use --originals alone")
+    takes = takes_for(project, root, paths, replay=replay)
     extra = takes_for(project, root, compare, optional_video=True)
     require(extra.keys() <= takes.keys(), "Each alternate requires a primary take")
     layers = check_effects(project, root)
     drawings, refs, clips = collect(project, root, takes, originals or keep)
     fresh(dest)
     page, layout = emit(project, dest, drawings, clips)
+    if takes:
+        # Reuse the verified drawings in frames/. No source video or private paths needed.
+        records = [takes[a][0] for a in project["actions"] if a in takes]
+        # Different PNG encoders may produce different bytes for the same verified pixels.
+        for record in records:
+            for item in record["frames"]:
+                item["sha256"] = sha(dest / "frames" / (item["key"] + ".png"))
+        write(dest / "takes.json", records)
     overlay = None
     outputs = [layout]
     if layers:

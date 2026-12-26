@@ -1,6 +1,6 @@
 # character.json 工程字段
 
-[三向行走完整文件](../examples/starbook/character.json) 可以直接运行。新角色用 `doveart init` 创建初稿。视频编号、动作时钟和图集帧号各有含义。以示例的背面行走为例，视频第 19 帧被选作第 7 张图，图集帧名为 `dusk_starbook_0032`，从逻辑帧 12 开始显示两帧。
+[三向行走完整文件](../examples/starbook/character.json) 可以直接运行。新角色用 `doveart init` 创建初稿。视频编号、动作时钟和图集帧号各有含义。以示例的背面行走为例，视频第 11 帧被选作第 7 张图，图集帧名为 `dusk_starbook_0032`，从逻辑帧 12 开始显示两帧。
 
 ## 画布和身份
 
@@ -73,7 +73,7 @@
 | `seed`、`steps` | 非负整数种子小于 2 的 63 次方。默认 4 步并启用 Turbo LoRA。其他步数为 1 至 60，关闭该 LoRA，需另行评估质量和资源占用。 |
 | `motion`、`look` | `motion` 必填，`{duration}` 替换为视频秒数。`look` 覆盖顶层造型描述，适合背面、翻盾和变身。自定义顶层 `prompt_template` 可引用 `{look}`、`{motion}`、`{duration}`、`{key}`。 |
 | `key` | `green` 为默认色底，绿色角色试用 `blue`。规划时检查主色与色底冲突。 |
-| `grade`、`violet_fx` | 默认均不启用。`grade` 仅接受 `"twilight"` 的特定颜色修正。`violet_fx` 为保留紫色特效的可选开关。二者只适用于绿底。 |
+| `grade`、`violet_fx` | 默认均不启用。`grade` 仅接受 `"despill"`，用于减弱透明边缘的绿色溢色。`violet_fx` 为保留紫色特效的可选开关。二者只适用于绿底。 |
 
 ## 阴影和独立特效
 
@@ -86,4 +86,5 @@
 - 每个 `plan` 绑定当前动作、工程公共字段、实际引用的画和阴影。修改这些内容后另建任务。`storyboards` 可单独调整预演，不影响视频引导图。
 - `render` 记录 ComfyUI 提交编号、历史和原帧摘要。`raw` 导出全量 PNG 包，可同时生成 MP4。`contact` 用星号标引导帧。`take` 按升序选真实画面，检查边界和重复。`build` 对照选帧记录并校验透明图集能够逐像素还原。
 - 只对自己信任的本地静态 Lua 表运行 `check --lua`。支持 `frames`、`ranges` 或 `from` 加 `to`。导出始终写扁平 `frames`，确保停帧时长可逐项复核。
+- `build --replay` 从成片目录的 `takes.json` 和 `frames/` 重建。当前工程的动作参数、输入画面摘要和选帧文件必须与记录一致。使用 `release --desktop-only` 可独立导出桌面 DDS 和 KRAB v1 二进制索引。安卓另需 `astcenc`，使用 `release --block 8x8` 同时导出两端纹理、索引与校验记录。
 - 保留工程、原稿、任务、原帧、选帧和最终清单。只留 MP4 会丢失原始像素。完整命令见[实操手册](workflow.md)。
