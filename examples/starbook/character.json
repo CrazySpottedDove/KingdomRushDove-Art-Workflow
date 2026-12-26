@@ -1,0 +1,282 @@
+{
+  "name": "dusk_starbook",
+  "title": "星书法师 · 三向行走",
+  "size": [
+    192,
+    168
+  ],
+  "anchor": [
+    0.5,
+    0.25
+  ],
+  "ref_scale": 0.7111111283,
+  "look": "A tiny white-haired mage with exactly two upturned white horns and a completely blank, featureless peach face under heavy bangs. Her long white hair falls from her head in three broad pointed locks. A separate thick white dragon tail grows from the small of her back and curls up to a tapered tip on screen left, outlined separately below the hair. Her outfit is a white capelet, a plain neck bow, long white sleeves, a narrow gold belt, a gold-edged scalloped white overdress and a long split back hem. Only two small warm peach ankles and rounded bare feet peek out below the hem. Her mitten hands rest by her chin and waist. A separate open navy book with ivory pages and one gold four-point star floats beside her on screen right.",
+  "poses": {
+    "side_right_contact": "art/side_right_contact.png",
+    "side_left_pass": "art/side_left_pass.png",
+    "side_left_contact": "art/side_left_contact.png",
+    "side_right_pass": "art/side_right_pass.png",
+    "front_right_contact": "art/front_right_contact.png",
+    "front_left_pass": "art/front_left_pass.png",
+    "front_left_contact": "art/front_left_contact.png",
+    "front_right_pass": "art/front_right_pass.png",
+    "back_right_contact": "art/back_right_contact.png",
+    "back_left_pass": "art/back_left_pass.png",
+    "back_left_contact": "art/back_left_contact.png",
+    "back_right_pass": "art/back_right_pass.png"
+  },
+  "actions": {
+    "walkingRightLeft": {
+      "title": "横向行走",
+      "numbers": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "ticks": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "loop": true,
+      "velocity": [
+        24,
+        0
+      ],
+      "video": {
+        "length": 39,
+        "guides": [
+          [
+            0,
+            "side_right_contact"
+          ],
+          [
+            9,
+            "side_left_pass"
+          ],
+          [
+            19,
+            "side_left_contact"
+          ],
+          [
+            29,
+            "side_right_pass"
+          ],
+          [
+            38,
+            "side_right_contact"
+          ]
+        ],
+        "scale": 6,
+        "seed": 695202,
+        "steps": 4,
+        "motion": "Fixed elevated three-quarter view facing screen right for the whole loop. She walks in place at a relaxed pace, completing two short, distinct alternating steps in {duration} seconds. Small feet peek out beneath the long skirt, passing close to the floor. The front foot plants and rolls back as the other passes through and lands just ahead, then they exchange roles to close the loop. Her head and shoulders gently rise and settle twice, the low gold-trimmed hem sways over the ankles. The heavy white dragon tail at her lower back follows the hips, its curled tip tracing a small arc on screen left. The long hair follows the head with a slight delay, separate from the tail. The book in front of her nods lightly in its own space. One hand stays by the chin and the other by the belt."
+      }
+    },
+    "walkingDown": {
+      "title": "正面行走",
+      "numbers": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "ticks": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "loop": true,
+      "velocity": [
+        0,
+        22
+      ],
+      "video": {
+        "length": 39,
+        "guides": [
+          [
+            0,
+            "front_right_contact"
+          ],
+          [
+            9,
+            "front_left_pass"
+          ],
+          [
+            19,
+            "front_left_contact"
+          ],
+          [
+            29,
+            "front_right_pass"
+          ],
+          [
+            38,
+            "front_right_contact"
+          ]
+        ],
+        "scale": 6,
+        "seed": 695210,
+        "steps": 4,
+        "motion": "In a fixed frontal view, the mage walks straight towards the viewer in place at a steady pace. Two short alternating steps in {duration} seconds. The screen-left foot bears the weight, the opposite heel rolls forward onto its own track and takes the weight, then the first foot lifts and returns. Her shoulders rise and fall a little with the two steps. The long dress follows her body. The low dragon tail stays curled to screen left, retaining its round shape, moving a little with her hips. Her heavy locks follow her head and the open book moves slightly on her right in the image. Keep her peach face completely blank. Her hands, distance and heading remain the same."
+      }
+    },
+    "walkingUp": {
+      "title": "背面行走",
+      "numbers": [
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37
+      ],
+      "ticks": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "loop": true,
+      "velocity": [
+        0,
+        -22
+      ],
+      "video": {
+        "length": 39,
+        "guides": [
+          [
+            0,
+            "back_right_contact"
+          ],
+          [
+            9,
+            "back_left_pass"
+          ],
+          [
+            19,
+            "back_left_contact"
+          ],
+          [
+            29,
+            "back_right_pass"
+          ],
+          [
+            38,
+            "back_right_contact"
+          ]
+        ],
+        "scale": 6,
+        "seed": 695208,
+        "steps": 4,
+        "motion": "The camera follows from directly behind at a fixed distance. She walks away in place over {duration} seconds. Two small even alternating steps, one heel rolling off the ground while the other foot takes her weight. Her body dips softly twice. The hair falls straight down and the tips bounce just above her belt with her head. The dragon tail moves independently, following the slight sway of her hips with a little delay. Its broad base stays low on the skirt and its curled tip traces a shallow arc on the right side of the frame. The dark contour between the hair and the dragon tail stays clear. The open book nods slightly on the left. She remains fully rear-facing.",
+        "look": "Seen from behind, two small white horns rise above the mage's white hair. Three pointed locks of hair hang straight down from the head, ending in a complete dark outline just above the waist. Below them a single thick white dragon tail starts at the lower back over the white and gold skirt, sweeps out to screen right and curls upward into a pointed tip. The tail has its own bold dark outline, separate from the hair above. Two short peach heels under the scalloped hem. An open book with ivory pages floats in a clear gap to screen left."
+      }
+    }
+  },
+  "storyboards": {
+    "walkingRightLeft": [
+      [
+        0,
+        "side_right_contact"
+      ],
+      [
+        6,
+        "side_left_pass"
+      ],
+      [
+        12,
+        "side_left_contact"
+      ],
+      [
+        18,
+        "side_right_pass"
+      ]
+    ],
+    "walkingDown": [
+      [
+        0,
+        "front_right_contact"
+      ],
+      [
+        6,
+        "front_left_pass"
+      ],
+      [
+        12,
+        "front_left_contact"
+      ],
+      [
+        18,
+        "front_right_pass"
+      ]
+    ],
+    "walkingUp": [
+      [
+        0,
+        "back_right_contact"
+      ],
+      [
+        6,
+        "back_left_pass"
+      ],
+      [
+        12,
+        "back_left_contact"
+      ],
+      [
+        18,
+        "back_right_pass"
+      ]
+    ]
+  }
+}

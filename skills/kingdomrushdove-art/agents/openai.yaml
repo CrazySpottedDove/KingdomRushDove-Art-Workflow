@@ -1,0 +1,4 @@
+interface:
+  display_name: "KingdomRushDove 角色美术"
+  short_description: "从角色设定和战斗母稿制作、抽取、核对并打包 Dove 逐帧动画"
+  default_prompt: "使用 $kingdomrushdove-art 把一个原创 Dove 敌人从设定做成可离线验收的逐帧动画和图集。"

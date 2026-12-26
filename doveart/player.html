@@ -1,0 +1,1062 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
+  />
+  <title>角色 · 动作对照</title>
+  <style>
+    :root {
+      --ink: #181c2c;
+      --panel: #23283b;
+      --muted: #afb7d0;
+      --white: #f4f4fc;
+      --mint: #9ae3cd;
+      --rim: #394158;
+      --impact: #ffd293;
+      --face: "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+      --serif: "Noto Serif CJK SC", "Songti SC", serif;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: var(--white);
+      background: var(--ink);
+      font: 14px/1.5 var(--face);
+      font-variant-numeric: tabular-nums;
+    }
+    main {
+      width: min(1380px, 94%);
+      margin: auto;
+      padding: 18px 0 32px;
+    }
+    h1,
+    h2,
+    p,
+    figure,
+    pre {
+      margin: 0;
+    }
+    header,
+    .bar,
+    .group,
+    .stage-tools,
+    figcaption,
+    .transport,
+    .filmhead,
+    footer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    header,
+    .bar,
+    figcaption,
+    .filmhead,
+    footer {
+      justify-content: space-between;
+    }
+    h1 {
+      font: 800 25px/1.3 var(--serif);
+      letter-spacing: 0.055em;
+    }
+    #portrait {
+      width: 53px;
+      height: 53px;
+      object-fit: contain;
+      object-position: 100% 100%;
+      margin: -6px 1px 2px -5px;
+    }
+    h1 span {
+      font: 500 15px/1.4 var(--face);
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-left: 15px;
+    }
+    button,
+    select,
+    a {
+      font: inherit;
+      color: inherit;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    button,
+    select {
+      border: 1px solid var(--rim);
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: var(--panel);
+    }
+    button:hover,
+    select:hover {
+      background: #333c56;
+    }
+    button:focus-visible,
+    select:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid var(--mint);
+      outline-offset: 3px;
+    }
+    button[aria-pressed="true"] {
+      background: #31434b;
+      border-color: var(--mint);
+      color: var(--mint);
+    }
+    button:disabled {
+      opacity: 0.42;
+      cursor: default;
+    }
+    button svg,
+    a svg {
+      display: block;
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+    }
+    a.download {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border: 1px solid #516877;
+      color: var(--mint);
+      border-radius: 6px;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    a[hidden],
+    [hidden] {
+      display: none !important;
+    }
+    #actions {
+      display: flex;
+      gap: 4px;
+      border-bottom: 1px solid var(--rim);
+      margin: 12px 0 16px;
+    }
+    #actions button {
+      flex: auto;
+      min-width: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      line-height: 1.25;
+      background: transparent;
+      border: 0;
+      border-bottom: 3px solid transparent;
+      border-radius: 6px 6px 0 0;
+      padding: 7px 6px 9px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    #actions button:hover {
+      background: var(--panel);
+    }
+    #actions button[aria-pressed="true"] {
+      border-color: var(--mint);
+      color: var(--white);
+      background: #272e44;
+    }
+    #actions canvas {
+      width: 55px;
+      height: 43px;
+    }
+    h2 {
+      font: 600 18px/1.5 var(--face);
+    }
+    .group,
+    .stage-tools {
+      gap: 8px;
+    }
+    .small,
+    .stage-tools,
+    .transport,
+    .filmhead,
+    figcaption,
+    .meta,
+    footer,
+    summary {
+      font-size: 13px;
+    }
+    .dim,
+    .small,
+    footer {
+      color: var(--muted);
+    }
+    #stats {
+      margin-left: 6px;
+    }
+    #stage {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-top: 12px;
+      gap: 3px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    figure {
+      position: relative;
+      min-width: 0;
+      overflow: hidden;
+    }
+    figcaption {
+      height: 43px;
+      padding: 0 16px;
+      background: #2b3148;
+    }
+    #titleRight {
+      color: var(--mint);
+      font-weight: 600;
+    }
+    #titleLeft {
+      font-weight: 600;
+    }
+    #old {
+      padding: 3px 6px;
+      font-size: 12px;
+    }
+    #stage canvas {
+      width: 100%;
+      height: clamp(243px, 35vh, 445px);
+      display: block;
+      cursor: pointer;
+    }
+    #stage[data-bg="slate"] canvas {
+      background: #989bad;
+    }
+    #stage[data-bg="light"] canvas {
+      background: #e3e4ef;
+    }
+    #stage[data-bg="dark"] canvas {
+      background: #32324a;
+    }
+    #stage[data-bg="check"] canvas {
+      background: repeating-conic-gradient(#9599aa 0% 25%, #aaadbd 0% 50%) 0 0/32px 32px;
+    }
+    .code {
+      font-family: ui-monospace, "Cascadia Mono", monospace;
+      font-size: 0.95em;
+    }
+    #loc {
+      color: var(--mint);
+    }
+    #hit {
+      color: var(--impact);
+      border-color: #846a51;
+      background: #382f31;
+    }
+    .transport {
+      padding: 15px 0;
+      gap: 12px;
+    }
+    .transport button {
+      display: grid;
+      place-items: center;
+      height: 36px;
+      min-width: 34px;
+      padding: 0 8px;
+    }
+    #play {
+      width: 42px;
+      background: var(--mint);
+      color: var(--ink);
+      border: none;
+    }
+    #play:hover {
+      background: #c9f5e7;
+    }
+    #position {
+      flex: 1;
+      accent-color: var(--mint);
+      min-width: 50px;
+      cursor: pointer;
+    }
+    #time {
+      display: inline-block;
+      width: 95px;
+      text-align: right;
+      font-weight: 500;
+    }
+    #speed {
+      padding-inline: 8px;
+    }
+    #sheet {
+      border-radius: 10px;
+      background: var(--panel);
+      padding: 14px 16px;
+    }
+    .filmhead {
+      margin-bottom: 10px;
+    }
+    #timeline {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      padding: 3px;
+      scrollbar-width: thin;
+      scrollbar-color: #5e647f var(--panel);
+    }
+    #timeline button {
+      flex: 1;
+      min-width: 61px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      border-radius: 4px;
+      border: 2px solid transparent;
+      padding: 0 0 5px;
+      background: #333a51;
+      color: #c1c8e0;
+      gap: 0;
+    }
+    #timeline button:hover {
+      background: #454e68;
+    }
+    #timeline canvas {
+      width: 100%;
+      max-width: 104px;
+      height: auto;
+    }
+    #timeline button span {
+      font:
+        12px/1.3 ui-monospace,
+        monospace;
+    }
+    #timeline button[aria-current="true"] {
+      background: #3b525d;
+      border-color: var(--mint);
+      color: var(--white);
+    }
+    #timeline button.mark {
+      color: var(--impact);
+    }
+    #timeline .mark:after {
+      content: "";
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      background: var(--impact);
+      top: 5px;
+      right: 5px;
+      transform: rotate(45deg);
+    }
+    #timeline button.mark[aria-current="true"] {
+      border-color: var(--impact);
+    }
+    #note {
+      padding-top: 9px;
+      font-size: 13px;
+      color: #c9cfe3;
+    }
+    #findings {
+      color: var(--white);
+      padding-top: 7px;
+    }
+    footer {
+      margin: 15px 2px;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    #prompt {
+      padding: 8px 0;
+    }
+    summary {
+      cursor: pointer;
+      color: var(--mint);
+    }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      color: #c9d1e8;
+      font: 14px/1.65 var(--face);
+      max-width: 95ch;
+      padding: 12px 0;
+    }
+    kbd {
+      font-family: inherit;
+      font-size: 11px;
+      padding: 2px 6px;
+      border: 1px solid #4a536e;
+      border-radius: 4px;
+    }
+    @media (max-width: 990px) {
+      #actions button {
+        flex-direction: column;
+        font-size: 13px;
+        gap: 0;
+      }
+      .bar {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .stage-tools {
+        flex-wrap: wrap;
+      }
+      .transport {
+        gap: 6px;
+      }
+      #stage canvas {
+        height: clamp(196px, 34vw, 300px);
+      }
+      #timeline button {
+        min-width: 54px;
+      }
+      #shortcuts {
+        display: none;
+      }
+    }
+    @media (max-width: 650px) {
+      body {
+        font-size: 13px;
+      }
+      main {
+        width: 95%;
+        padding-top: 10px;
+      }
+      header .group {
+        gap: 3px;
+      }
+      h1 {
+        font-size: 19px;
+      }
+      h1 span {
+        display: block;
+        font-size: 12px;
+        margin: 2px 0 0;
+      }
+      #portrait {
+        width: 46px;
+        height: 46px;
+      }
+      #actions {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(79px, 1fr));
+        margin: 6px 0 12px;
+        gap: 2px;
+      }
+      #actions button {
+        flex-direction: row;
+        padding: 6px 0;
+        font-size: 12px;
+        border-width: 2px;
+      }
+      #actions canvas {
+        width: 31px;
+        height: 30px;
+      }
+      #stage {
+        gap: 2px;
+        margin-top: 8px;
+      }
+      #stage canvas {
+        height: clamp(158px, 45vw, 248px);
+      }
+      figcaption {
+        padding: 0 8px;
+        font-size: 12px;
+        height: 55px;
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        gap: 2px;
+      }
+      #stats,
+      .stage-tools,
+      .filmhead,
+      .small {
+        font-size: 12px;
+      }
+      h2 {
+        font-size: 16px;
+      }
+      .stage-tools {
+        gap: 5px;
+      }
+      .stage-tools button,
+      .stage-tools select,
+      #speed {
+        padding: 6px 5px;
+      }
+      .transport {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 7px;
+        padding: 10px 0 12px;
+      }
+      #position {
+        order: -1;
+        flex-basis: 100%;
+        margin: 5px 3px;
+      }
+      #time {
+        width: auto;
+        flex: 1;
+        text-align: center;
+      }
+      #sheet {
+        padding: 10px 8px;
+      }
+      #timeline button {
+        min-width: 55px;
+      }
+      .filmhead {
+        gap: 5px;
+        flex-wrap: wrap;
+        margin-bottom: 6px;
+      }
+      #filmLabel {
+        font-size: 12px;
+      }
+      #note,
+      #findings,
+      footer {
+        font-size: 12px;
+      }
+      footer {
+        gap: 5px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        scroll-behavior: auto;
+      }
+    }
+
+    #stage.solo {
+      grid-template-columns: 1fr;
+    }
+    #actions {
+      flex-wrap: wrap;
+    }
+    #forms button {
+      border-radius: 99px;
+      padding: 6px 17px;
+    }
+    #forms [aria-pressed="true"] {
+      background: #294466;
+      color: #b6deff;
+      border-color: #77beff;
+    }
+    #forms [aria-pressed="true"]:nth-child(2) {
+      background: #473768;
+      color: #e3cdff;
+      border-color: #bf97fc;
+    }
+    #forms {
+      margin-right: auto;
+    }
+    #name {
+      font-family: var(--serif);
+    }
+    #stage.solo canvas {
+      height: clamp(245px, 40vh, 525px);
+    }
+    #actions button {
+      min-width: 90px;
+    }
+    #filmLabel {
+      font-weight: 500;
+    }
+    #note:empty,
+    #findings:empty {
+      display: none;
+    }
+    @media (max-width: 650px) {
+      header {
+        gap: 5px;
+        flex-wrap: wrap;
+      }
+      #forms button {
+        padding: 4px 11px;
+      }
+      #download {
+        font-size: 12px;
+        padding: 4px;
+      }
+      #actions button {
+        min-width: 0;
+      }
+      #name {
+        letter-spacing: 0;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <div class="group">
+        <img id="portrait" hidden alt="" />
+        <h1 id="name">角色</h1>
+      </div>
+      <nav id="forms" class="group" aria-label="形态" hidden></nav>
+      <a class="download" id="download" download
+        ><svg viewBox="0 0 24 24">
+          <path d="M11 3h2v10l4-4 1.5 1.5L12 17l-6.5-6.5L7 9l4 4zM4 16h2v4h12v-4h2v6H4z" /></svg
+        >保存帧图集</a
+      >
+    </header>
+    <nav id="actions" aria-label="动作"></nav>
+    <section class="bar">
+      <div class="group">
+        <h2 id="action"></h2>
+        <span id="stats" class="small"></span>
+      </div>
+      <div class="stage-tools">
+        <button id="fx" title="独立特效图层" aria-pressed="true" hidden>折光</button>
+        <button id="move" aria-pressed="false" title="按无加速状态的移动速度检查脚底">连续移动</button>
+        <button id="axis" aria-pressed="false" title="显示锚点与地线">地线</button>
+        <select id="zoom" aria-label="画面缩放">
+          <option value="fit">适合窗口</option>
+          <option value="1">引擎比例</option>
+          <option value="2">2 倍</option>
+          <option value="4">4 倍</option>
+        </select>
+        <select id="color" aria-label="背景">
+          <option value="slate">灰底</option>
+          <option value="light">亮底</option>
+          <option value="dark">暗底</option>
+          <option value="check">透明格</option>
+        </select>
+      </div>
+    </section>
+    <section id="stage" data-bg="slate">
+      <figure>
+        <figcaption>
+          <span id="titleLeft">项目原画</span
+          ><select id="old" aria-label="左侧版本" hidden>
+            <option value="base">项目原画</option>
+            <option value="other">H3 备选版</option></select
+          ><span class="code" id="key"></span>
+        </figcaption>
+        <canvas id="left" aria-label="对照版本"></canvas>
+      </figure>
+      <figure>
+        <figcaption><span id="titleRight">MiniMax H3 试片</span><span id="source"></span></figcaption>
+        <canvas id="right" aria-label="抽帧版本"></canvas>
+      </figure>
+    </section>
+    <div class="transport">
+      <button id="prev" aria-label="上一逻辑帧" title="上一逻辑帧">
+        <svg viewBox="0 0 20 20"><path d="M3 3h2v14H3zM17 3 6 10l11 7z" /></svg>
+      </button>
+      <button id="play" aria-label="暂停">
+        <svg viewBox="0 0 20 20"><path id="playIcon" d="M4 3h4v14H4zm8 0h4v14h-4z" /></svg>
+      </button>
+      <button id="next" aria-label="下一逻辑帧" title="下一逻辑帧">
+        <svg viewBox="0 0 20 20"><path d="M15 3h2v14h-2zM3 3l11 7-11 7z" /></svg>
+      </button>
+      <span id="time"></span>
+      <input type="range" id="position" min="0" max="17" value="0" aria-label="逻辑帧" />
+      <button id="hit" hidden>命中</button>
+      <select id="speed" aria-label="播放速度">
+        <option value="1">原速</option>
+        <option value=".5">0.5 倍速</option>
+        <option value=".25">0.25 倍速</option>
+      </select>
+    </div>
+    <div id="sheet">
+      <div class="filmhead">
+        <strong id="filmLabel">试片选帧</strong><span class="dim" id="frameInfo"></span>
+      </div>
+      <div id="timeline" aria-label="按画号跳转"></div>
+      <p id="note"></p>
+      <p id="findings"></p>
+    </div>
+    <footer>
+      <div id="loc"></div>
+      <span id="shortcuts"
+        ><kbd>空格</kbd> 播放与暂停　<kbd>←</kbd> <kbd>→</kbd> 逐帧　<kbd>↑</kbd> <kbd>↓</kbd> 切换动作</span
+      >
+      <span>逻辑帧与视频帧均从 0 起算</span>
+    </footer>
+    <details id="prompt">
+      <summary>查看生成提示词与参考帧</summary>
+      <pre id="desc" lang="en"></pre>
+    </details>
+  </main>
+  <script>
+    "use strict";
+    const data = /*PLAYER_DATA*/ null;
+    const $ = (id) => document.getElementById(id);
+
+    const tabs = [],
+      images = {},
+      layers = data.layers,
+      all = data.clips;
+    const forms = [
+      ...new Set(
+        Object.values(all)
+          .map((c) => c.form)
+          .filter(Boolean),
+      ),
+    ];
+    const state = {
+      id: data.start,
+      elapsed: 0,
+      playing: !matchMedia("(prefers-reduced-motion:reduce)").matches,
+      travel: false,
+      axis: false,
+      effects: true,
+      tick: -1,
+      highlight: -1,
+      last: 0,
+    };
+    const clip = () => all[state.id];
+    const names = () => Object.keys(all).filter((key) => !all[key].form || all[key].form === clip().form);
+    const mod = (v, n) => ((v % n) + n) % n;
+    function canvasSize(c, w, h) {
+      const density = Math.min(devicePixelRatio || 1, 3);
+      const x = Math.round(w * density),
+        y = Math.round(h * density);
+      if (c.width !== x || c.height !== y) {
+        c.width = x;
+        c.height = y;
+      }
+      const ctx = c.getContext("2d");
+      ctx.setTransform(density, 0, 0, density, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      return ctx;
+    }
+
+    function sprite(ctx, version, key, x, y, k) {
+      const layer = layers[version],
+        [w, h] = layer.size,
+        [ax, ay] = layer.anchor;
+      const [sx, sy, cw, ch] = layer.cells[key],
+        [l, t] = layer.trim;
+      ctx.drawImage(
+        images[version],
+        sx,
+        sy,
+        cw,
+        ch,
+        x + k * (l - w * ax),
+        y + k * (t - h * (1 - ay)),
+        cw * k,
+        ch * k,
+      );
+    }
+    function thumb(button, key) {
+      const c = document.createElement("canvas");
+      c.width = 224;
+      c.height = 174;
+      const ctx = c.getContext("2d");
+      ctx.imageSmoothingQuality = "high";
+      const [l, t, w, h] = data.bounds;
+      const k = Math.min(215 / w, 164 / h);
+      sprite(ctx, "current", key, 112 - (l + w / 2) * k, 87 - (t + h / 2) * k, k);
+      button.append(c);
+    }
+    function paint(canvas, version, key, tick) {
+      const w = canvas.clientWidth,
+        h = canvas.clientHeight;
+      if (!w || !h) return;
+      const ctx = canvasSize(canvas, w, h),
+        size = $("zoom").value;
+      const v = clip().velocity;
+      const [l, t, bw, bh] = state.effects && clip().effect ? data.fxBounds : data.bounds;
+      const scale =
+        size === "fit" ? Math.min((w * 0.84) / bw, (h * 0.84) / bh, 5.5) : Number(size) * data.refScale;
+      let x = w / 2 - (l + bw / 2) * scale,
+        y = h / 2 - (t + bh / 2) * scale;
+      if (state.travel && v) {
+        const dist = ((state.elapsed / data.fps) * scale) / data.refScale;
+        if (v[0]) x = mod(x + dist * v[0] + (l + bw) * scale, w + bw * scale) - (l + bw) * scale;
+        if (v[1]) y = mod(y + dist * v[1] + (t + bh) * scale, h + bh * scale) - (t + bh) * scale;
+      }
+      if (state.axis) {
+        ctx.strokeStyle = $("color").value === "dark" ? "#d9f8e9a8" : "#2430489e";
+        ctx.lineWidth = 1;
+        ctx.setLineDash([6, 5]);
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, h);
+        ctx.stroke();
+      }
+      sprite(ctx, version, key, x, y, scale);
+      if (state.effects && clip().effect) {
+        const fxKey = data.effects[clip().effect].order[tick];
+        sprite(ctx, "effects", fxKey, x, y, (scale * layers.effects.refScale) / data.refScale);
+      }
+    }
+    function poseLabel(key) {
+      return /_\d{4}$/.test(key) ? "#" + key.slice(-4) : key;
+    }
+    function draw(force = false) {
+      const curr = clip(),
+        n = curr.order.length,
+        t = mod(Math.floor(state.elapsed), n);
+      if (state.tick === t && !force && !(state.travel && curr.velocity)) return;
+      const key = curr.order[t];
+      paint($("left"), $("old").value, key, t);
+      paint($("right"), "current", key, t);
+      if (state.tick === t && !force) return;
+      state.tick = t;
+      $("time").textContent = "帧 " + String(t).padStart(2, "0") + " / " + (n - 1);
+      $("position").value = t;
+      $("position").setAttribute("aria-valuetext", t + " / " + (n - 1));
+      $("key").textContent = "#" + key.slice(-4);
+      const i = curr.frames.findIndex((r) => r.tick <= t && t < r.tick + r.ticks);
+      const row = curr.frames[i];
+      if ($("old").value === "other") {
+        const alt = data.alts[state.id].frames[i];
+        if (alt.frame != null) $("key").textContent += " · 视频帧 " + alt.frame;
+      }
+      const guide = curr.guides?.find(([n]) => n === row.frame);
+      $("source").textContent =
+        row.frame == null ? "#" + key.slice(-4) : "视频帧 " + row.frame + (guide ? " · 原画引导" : "");
+      $("source").title = guide ? "该时点参考了 " + poseLabel(guide[1]) : "";
+      $("frameInfo").textContent =
+        "第 " +
+        (i + 1) +
+        " / " +
+        curr.frames.length +
+        " 张　持 " +
+        row.ticks +
+        " 帧　" +
+        (t / data.fps).toFixed(3) +
+        " 秒";
+      if (state.highlight !== i || force) {
+        const buttons = $("timeline").children;
+        for (let j = 0; j < buttons.length; j++) buttons[j].setAttribute("aria-current", String(j === i));
+        state.highlight = i;
+      }
+    }
+    function play(value) {
+      state.playing = value;
+      state.last = performance.now();
+      $("playIcon").setAttribute("d", value ? "M4 3h4v14H4zm8 0h4v14h-4z" : "M5 2l13 8L5 18z");
+      $("play").setAttribute("aria-label", value ? "暂停" : "播放");
+      $("play").title = value ? "暂停" : "播放";
+      if (!value) revealFrame();
+    }
+    function seek(t) {
+      state.elapsed = mod(t, clip().order.length);
+      draw(true);
+      play(false);
+    }
+    function revealFrame() {
+      const strip = $("timeline"),
+        rect = strip.getBoundingClientRect();
+      const item = strip.children[state.highlight].getBoundingClientRect();
+      if (item.left < rect.left) strip.scrollLeft -= rect.left - item.left + 3;
+      if (item.right > rect.right) strip.scrollLeft += item.right - rect.right + 3;
+    }
+
+    function promptInfo(c) {
+      return (
+        c.job +
+        " · " +
+        c.length +
+        " 帧 · 24 fps" +
+        "\n视频帧 → 引导姿势　" +
+        c.guides.map(([f, k]) => f + " → " + poseLabel(k)).join("　") +
+        "\n所选视频帧　" +
+        c.frames.map((r) => r.frame ?? "原画").join("　") +
+        "\n\n" +
+        c.prompt
+      );
+    }
+    function updateVersion() {
+      const c = clip(),
+        other = $("old").value === "other" ? data.alts[state.id] : null;
+      $("findings").textContent =
+        (other && other.review ? "左侧备选 · " + other.review + "　右侧入选 · " : "") + (c.review || "");
+      $("prompt").hidden = !c.prompt;
+      if (c.prompt)
+        $("desc").textContent =
+          "右侧试片\n" + promptInfo(c) + (other ? "\n\n左侧备选\n" + promptInfo(other) : "");
+      draw(true);
+    }
+    function navigation() {
+      tabs.length = 0;
+      $("actions").replaceChildren();
+      names().forEach((key) => {
+        const b = document.createElement("button"),
+          info = all[key];
+        thumb(b, info.order[info.hit ?? 0]);
+        b.append(info.title || key);
+        b.onclick = () => choose(key);
+        tabs.push(b);
+        $("actions").append(b);
+      });
+      [...$("forms").children].forEach((button, i) =>
+        button.setAttribute("aria-pressed", String(forms[i] === clip().form)),
+      );
+    }
+    function choose(key, preserve = false) {
+      const oldForm = clip().form;
+      state.id = key;
+      if (!preserve) state.elapsed = 0;
+      state.tick = -1;
+      state.highlight = -1;
+      state.last = performance.now();
+      const curr = clip(),
+        n = curr.order.length;
+      if (!tabs.length || oldForm !== curr.form) navigation();
+      tabs.forEach((b, k) => b.setAttribute("aria-pressed", String(k === names().indexOf(key))));
+      $("action").textContent = curr.title || key;
+      $("stats").textContent =
+        n + " 帧 · " + curr.frames.length + " 张 · " + Number((n / data.fps).toFixed(3)) + " 秒";
+      $("loc").textContent =
+        "30 帧/秒　" +
+        ((curr.frames.length * data.fps) / n).toFixed(1) +
+        " 张/秒　" +
+        data.size.join(" × ") +
+        " px";
+      $("note").textContent = curr.note || "";
+      const other = !!data.alts[key],
+        select = $("old"),
+        hasTake = Boolean(curr.job);
+      select.hidden = !other;
+      $("titleLeft").hidden = other;
+      $("titleLeft").textContent = curr.storyboard ? "关键姿势" : "项目原画";
+      select.options[0].textContent = $("titleLeft").textContent;
+      $("titleRight").textContent = hasTake
+        ? curr.origin === "manual"
+          ? "选帧试片"
+          : "MiniMax H3 试片"
+        : curr.draft ? "关键姿势预演" : "项目原画";
+      $("left").parentNode.hidden = !hasTake;
+      $("stage").classList.toggle("solo", !hasTake);
+      if (!other) select.value = "base";
+      $("hit").hidden = curr.hit == null;
+      $("hit").textContent = "命中 " + curr.hit;
+      $("fx").hidden = !curr.effect;
+      $("move").disabled = !curr.velocity;
+      $("move").setAttribute("aria-pressed", String(Boolean(state.travel && curr.velocity)));
+      $("position").max = n - 1;
+      $("timeline").replaceChildren();
+      for (const row of curr.frames) {
+        const b = document.createElement("button"),
+          num = document.createElement("span");
+        b.title = "第 " + row.tick + " 帧起，持 " + row.ticks + " 帧" + (row.tick === curr.hit ? "，命中" : "");
+        b.setAttribute("aria-label", b.title);
+        if (row.tick === curr.hit) b.className = "mark";
+        thumb(b, row.key);
+        num.textContent = String(row.tick).padStart(2, "0") + (row.tick === curr.hit ? " 命中" : "");
+        b.append(num);
+        b.onclick = () => seek(row.tick);
+        $("timeline").append(b);
+      }
+      $("timeline").scrollLeft = 0;
+      updateVersion();
+    }
+    function loop(now) {
+      if (state.playing && !document.hidden) {
+        state.elapsed +=
+          (Math.min(Math.max(now - state.last, 0), 120) * data.fps * Number($("speed").value)) / 1000;
+        draw();
+      }
+      state.last = now;
+      requestAnimationFrame(loop);
+    }
+    async function init() {
+      document.title = data.title + " · 动作对照";
+      $("name").textContent = data.title;
+      $("download").href = layers.current.url;
+      $("download").download = data.image;
+      $("filmLabel").textContent = "每张画的起始逻辑帧";
+      await Promise.all(
+        Object.keys(layers).map(async (k) => {
+          const img = new Image();
+          img.src = layers[k].url;
+          images[k] = img;
+          await img.decode();
+        }),
+      );
+      $("forms").hidden = forms.length < 2;
+      for (const form of forms) {
+        const button = document.createElement("button");
+        button.textContent = form;
+        button.onclick = () => {
+          const candidates = Object.keys(all).filter((key) => all[key].form === form);
+          const match = candidates.find((key) => clip().group && all[key].group === clip().group);
+          choose(match || candidates[0], Boolean(match));
+        };
+        $("forms").append(button);
+      }
+      $("fx").onclick = () => {
+        $("fx").setAttribute("aria-pressed", String((state.effects = !state.effects)));
+        draw(true);
+      };
+      $("prev").onclick = () => seek(state.tick - 1);
+      $("next").onclick = () => seek(state.tick + 1);
+      $("hit").onclick = () => seek(clip().hit);
+      $("position").oninput = (e) => seek(Number(e.target.value));
+      for (const id of ["play", "left", "right"]) $(id).onclick = () => play(!state.playing);
+      $("zoom").onchange = () => draw(true);
+      $("old").onchange = updateVersion;
+      $("color").onchange = (e) => {
+        $("stage").dataset.bg = e.target.value;
+        draw(true);
+      };
+      $("axis").onclick = () => {
+        $("axis").setAttribute("aria-pressed", String((state.axis = !state.axis)));
+        draw(true);
+      };
+      $("move").onclick = () => {
+        state.elapsed = state.tick;
+        $("move").setAttribute("aria-pressed", String((state.travel = !state.travel)));
+        draw(true);
+      };
+      window.addEventListener("resize", () => {
+        draw(true);
+        if (!state.playing) revealFrame();
+      });
+      document.addEventListener("visibilitychange", () => (state.last = performance.now()));
+      document.addEventListener("keydown", (e) => {
+        if (e.altKey || e.ctrlKey || e.metaKey || e.target.matches("input,select,summary")) return;
+        switch (e.code) {
+          case "Space":
+            if (!e.repeat) play(!state.playing);
+            break;
+          case "ArrowLeft":
+            seek(state.tick - 1);
+            break;
+          case "ArrowRight":
+            seek(state.tick + 1);
+            break;
+          case "ArrowUp":
+            choose(names()[mod(names().indexOf(state.id) - 1, names().length)]);
+            break;
+          case "ArrowDown":
+            choose(names()[mod(names().indexOf(state.id) + 1, names().length)]);
+            break;
+          case "Home":
+            seek(0);
+            break;
+          default:
+            return;
+        }
+        e.preventDefault();
+      });
+      const hash = location.hash.slice(1);
+      choose(Object.hasOwn(all, hash) ? hash : data.start);
+      play(state.playing);
+      document.body.dataset.ready = "true";
+      requestAnimationFrame(loop);
+    }
+    init().catch((err) => {
+      $("action").textContent = "载入图集失败";
+      $("stats").textContent = err.message;
+      console.error(err);
+    });
+  </script>
+</html>
