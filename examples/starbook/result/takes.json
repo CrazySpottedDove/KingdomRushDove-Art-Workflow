@@ -352,8 +352,8 @@
   },
   {
     "action": "walkingDown",
-    "job": "starbook_front_06",
-    "source": "c1da367fc0ee79b314fe0d668628e2a4aa3c062f61413c6433da0ba28c840328",
+    "job": "starbook_front_08",
+    "source": "cc8caaa1b68051bb8ddec22cdd389d41453e3a194bc5cca5f5bd87e9b497da17",
     "frames": [
       {
         "key": "dusk_starbook_0014",
@@ -363,8 +363,8 @@
         "frame": 0,
         "plate": [
           2,
-          245,
-          2
+          247,
+          1
         ],
         "edge_pixels": 0,
         "parts": 2,
@@ -374,158 +374,89 @@
           145,
           127
         ],
-        "raw_sha256": "3f3a4a1491d5874d9a9175ecf3b72016061bce254e8ed73dda2bfd16523257e5",
-        "next_mae": 32.4,
-        "sha256": "fc8e058d84df27fa6a6a759e67dc327c11d0fe04e016291abfc8b7389213300f"
+        "raw_sha256": "e807caa7c01ee157c3459477446f561773ff4ee87444d0d65f0d323d47c644e7",
+        "next_mae": 3.535,
+        "sha256": "753d980ab6e4f0da964d199b28b087b1564139b4d45ed25a398b7b3d83dc6f79"
       },
       {
         "key": "dusk_starbook_0015",
         "ticks": 2,
         "tick": 2,
         "pose": null,
-        "frame": 6,
+        "frame": 3,
         "plate": [
-          3,
-          246,
-          2
+          2,
+          247,
+          1
         ],
         "edge_pixels": 0,
         "parts": 2,
         "bbox": [
-          58,
+          57,
           33,
           145,
           127
         ],
-        "raw_sha256": "d2c07baccd73688638661a3270438aedb64ee8f25f7b7bd7c6672397a47844f2",
-        "next_mae": 25.647,
-        "sha256": "231560471e9d71bd1f284807873443cb1aab45c8229a3e7f0139d5b5fe71a659"
+        "raw_sha256": "ad040bb6a4d0f1e13d34294bb29ac100de8e0033cf2a2967f4f6e51620050f37",
+        "next_mae": 32.895,
+        "sha256": "710526873dc7f66be6e7c2c3f2a047aed036efc1ec9e7a70fd0d94ffac777f86"
       },
       {
         "key": "dusk_starbook_0016",
         "ticks": 2,
         "tick": 4,
         "pose": null,
-        "frame": 9,
-        "plate": [
-          2,
-          246,
-          1
-        ],
-        "edge_pixels": 0,
-        "parts": 2,
-        "bbox": [
-          59,
-          34,
-          145,
-          127
-        ],
-        "raw_sha256": "19c941b47ff77b456d8d292794066012eb309eb06b724128d28accc5cf1088cf",
-        "next_mae": 53.137,
-        "sha256": "5419ce4fc8fa28b2b61e5201b3886fc5a8cd7879073c1c10442a60ccf2490f47"
-      },
-      {
-        "key": "dusk_starbook_0017",
-        "ticks": 2,
-        "tick": 6,
-        "pose": null,
-        "frame": 11,
-        "plate": [
-          2,
-          246,
-          2
-        ],
-        "edge_pixels": 0,
-        "parts": 1,
-        "bbox": [
-          60,
-          35,
-          145,
-          126
-        ],
-        "raw_sha256": "a485d4d2c3f427da875f4c0f4aeda8229d062f2517ba9622b9edbf1bfe8d859e",
-        "next_mae": 3.939,
-        "sha256": "23188225d83f93c0fd1c9f60819b87c135b9cb3ea8d4c4a62a8a5dbd2a2a08b8"
-      },
-      {
-        "key": "dusk_starbook_0018",
-        "ticks": 2,
-        "tick": 8,
-        "pose": null,
-        "frame": 13,
-        "plate": [
-          2,
-          246,
-          1
-        ],
-        "edge_pixels": 0,
-        "parts": 1,
-        "bbox": [
-          60,
-          35,
-          145,
-          126
-        ],
-        "raw_sha256": "fb79f14cab1660bea9470a070cbc9e8ab13b266a98fc65632c05d2c94b81f729",
-        "next_mae": 33.295,
-        "sha256": "ae0289faff9d9ec08f7f868130212eb08b82aecf2eee9a0a767c9bca89784272"
-      },
-      {
-        "key": "dusk_starbook_0019",
-        "ticks": 2,
-        "tick": 10,
-        "pose": null,
-        "frame": 15,
-        "plate": [
-          2,
-          245,
-          2
-        ],
-        "edge_pixels": 0,
-        "parts": 1,
-        "bbox": [
-          60,
-          36,
-          145,
-          127
-        ],
-        "raw_sha256": "55f7aed4cf89c9837c3feb267281a5043283e5c2042a97850205bbc782bd79fb",
-        "next_mae": 58.957,
-        "sha256": "07d03e777d63f1afa23c0b1175930d8b8baa73365f09a58f15777ba03a5289a0"
-      },
-      {
-        "key": "dusk_starbook_0020",
-        "ticks": 2,
-        "tick": 12,
-        "pose": null,
-        "frame": 19,
+        "frame": 4,
         "plate": [
           3,
-          245,
-          2
+          247,
+          1
         ],
         "edge_pixels": 0,
-        "parts": 2,
+        "parts": 1,
         "bbox": [
           58,
           34,
           145,
           127
         ],
-        "raw_sha256": "39345fcff9c64a84e3b5eba8462368541907cb8ef22e3b7beb7c5e82fb714e58",
-        "next_mae": 42.272,
-        "sha256": "df215aa84eca0c3bedeb413b58bd3a5259c60c204b398a9a4f9f4a7095d2abf0"
+        "raw_sha256": "d7606a7be9d8091395099cd5e9b68c59dd1ece0f8c2be03942899f83f86153ae",
+        "next_mae": 41.429,
+        "sha256": "0c3146c563aeec18d3d8505de41cb2bef5bd360322305ee27770b3e6c029440a"
       },
       {
-        "key": "dusk_starbook_0021",
+        "key": "dusk_starbook_0017",
         "ticks": 2,
-        "tick": 14,
+        "tick": 6,
         "pose": null,
-        "frame": 22,
+        "frame": 5,
         "plate": [
-          3,
-          246,
-          2
+          2,
+          248,
+          0
+        ],
+        "edge_pixels": 0,
+        "parts": 1,
+        "bbox": [
+          59,
+          35,
+          145,
+          127
+        ],
+        "raw_sha256": "41495259001d2c6b3d24a2d79137f7a5f3dc9749d85d6ae3abbe91234f6dba86",
+        "next_mae": 56.074,
+        "sha256": "f5b16c6a494a3f06ff544724ea2ee382097691bf97de2f2437be64da3e0f82a7"
+      },
+      {
+        "key": "dusk_starbook_0018",
+        "ticks": 2,
+        "tick": 8,
+        "pose": null,
+        "frame": 10,
+        "plate": [
+          2,
+          247,
+          1
         ],
         "edge_pixels": 0,
         "parts": 2,
@@ -535,20 +466,89 @@
           145,
           127
         ],
-        "raw_sha256": "92d2cc6b7739aff8a219ed39f0f229ba56cba25cbe98a33bce6ef6241e416ec0",
-        "next_mae": 35.49,
-        "sha256": "fbf76a4720b60bda8c5d17c0e8630658e2672280a306cfaa85c9b00d1b27f785"
+        "raw_sha256": "504be31fe00889d79f157caf903258c485f0232b2d269c3dca5918a17b1e843c",
+        "next_mae": 14.435,
+        "sha256": "c1176b361a88b3f059d204e7415d4b553b3c5076e9d5ff0cebe082d74fb64c7d"
+      },
+      {
+        "key": "dusk_starbook_0019",
+        "ticks": 2,
+        "tick": 10,
+        "pose": null,
+        "frame": 11,
+        "plate": [
+          2,
+          247,
+          1
+        ],
+        "edge_pixels": 0,
+        "parts": 2,
+        "bbox": [
+          58,
+          33,
+          145,
+          127
+        ],
+        "raw_sha256": "ccfec17a46c5a851474ff13cbc7838c83667170c11414c94e15e90d90ecd96cd",
+        "next_mae": 6.422,
+        "sha256": "b16b322a36c3e4e2c45a025c8412b68dfc7a4c76f2b5ae447ffb5eb363061598"
+      },
+      {
+        "key": "dusk_starbook_0020",
+        "ticks": 2,
+        "tick": 12,
+        "pose": null,
+        "frame": 12,
+        "plate": [
+          2,
+          247,
+          1
+        ],
+        "edge_pixels": 0,
+        "parts": 2,
+        "bbox": [
+          58,
+          33,
+          145,
+          127
+        ],
+        "raw_sha256": "5843aa18d709477cbbf7d015b6b9e2a0c1d4ab00ad294c4b1c5e0d03a875a6eb",
+        "next_mae": 4.448,
+        "sha256": "461f8d71cb02d6d15c1bdfd1f26524dbd781b7aae2ce2721f8f798ae12146f55"
+      },
+      {
+        "key": "dusk_starbook_0021",
+        "ticks": 2,
+        "tick": 14,
+        "pose": null,
+        "frame": 13,
+        "plate": [
+          2,
+          248,
+          1
+        ],
+        "edge_pixels": 0,
+        "parts": 2,
+        "bbox": [
+          58,
+          33,
+          145,
+          127
+        ],
+        "raw_sha256": "4f1ed333a51d82f6a5c397115a46cf0b4d1b0b809b9f1c9b61366538a90e39ac",
+        "next_mae": 14.341,
+        "sha256": "8e658439f9f1cd126e834789e612631b1e3f907374a5e36f9e7eacdb1d6b1e66"
       },
       {
         "key": "dusk_starbook_0022",
         "ticks": 2,
         "tick": 16,
         "pose": null,
-        "frame": 26,
+        "frame": 15,
         "plate": [
           2,
-          246,
-          2
+          247,
+          1
         ],
         "edge_pixels": 0,
         "parts": 2,
@@ -556,45 +556,45 @@
           58,
           34,
           145,
-          126
+          127
         ],
-        "raw_sha256": "da824b3f6ed06baea7f24e575ccbd0e5431874497835c5ef9377364509c75245",
-        "next_mae": 45.801,
-        "sha256": "d60d01f5ecd0bce1fa730654c52eb46bd62cfd9954268d030157f50e332e1db1"
+        "raw_sha256": "e6d638b4ebd66165f49e74bfe0d2444da159dc93591417a60bf46471f72139ea",
+        "next_mae": 38.285,
+        "sha256": "06506e312ee6264d7c28aaeb1b13b0627a6fbf196aeb3163e8ef34e3d42118be"
       },
       {
         "key": "dusk_starbook_0023",
         "ticks": 2,
         "tick": 18,
         "pose": null,
-        "frame": 30,
+        "frame": 16,
         "plate": [
           3,
-          246,
-          2
+          247,
+          1
         ],
         "edge_pixels": 0,
         "parts": 1,
         "bbox": [
-          59,
+          58,
           35,
           145,
           126
         ],
-        "raw_sha256": "bf564a2c5b51d46096481f760fdaf42a2cf1709c96ba214b0cf6828bb49f5b4f",
-        "next_mae": 2.893,
-        "sha256": "c20d10ebf03b5656ee3a2f50cf2881a17e0ad962d04aa0137a50474a49a07090"
+        "raw_sha256": "fb5077cc80f9cae3f23943301a518aa9bba1ba398550ebeccd557a65b537d060",
+        "next_mae": 29.755,
+        "sha256": "c253a1f1c701a3b1b9feaaf48cf2d220050a23963aa5095bd1611504f6c3a8ef"
       },
       {
         "key": "dusk_starbook_0024",
         "ticks": 2,
         "tick": 20,
         "pose": null,
-        "frame": 32,
+        "frame": 19,
         "plate": [
-          3,
-          245,
-          2
+          2,
+          247,
+          1
         ],
         "edge_pixels": 0,
         "parts": 1,
@@ -602,109 +602,109 @@
           59,
           35,
           145,
-          126
+          127
         ],
-        "raw_sha256": "fe03057e1ec7c57c971051707108f22410cbefaf3bbea0c651da587e5a0b542e",
-        "next_mae": 36.783,
-        "sha256": "6671aa945c5444d4fe485808e7c6a6e9c7e79033c91b2fb9b5e99db8372124e0"
+        "raw_sha256": "bedc4fb0b31b45fcf3ca9bd8ba608af7872501eebef6a3388f9a1529ff70e4f5",
+        "next_mae": 39.533,
+        "sha256": "793e829b8de8a340fab4b8d907e4629f1849fcb7f5836c23a1664738aa2f8713"
       },
       {
         "key": "dusk_starbook_0025",
         "ticks": 2,
         "tick": 22,
         "pose": null,
-        "frame": 35,
+        "frame": 20,
         "plate": [
           2,
-          245,
+          247,
           1
         ],
         "edge_pixels": 0,
         "parts": 1,
         "bbox": [
-          59,
-          36,
+          58,
+          34,
           145,
-          128
+          127
         ],
-        "raw_sha256": "b57931d0eb8f901d3e64bb9d579ebb384f7366e6f3ca456c4795894a80e4288f",
-        "next_mae": 65.082,
-        "sha256": "99002b68de59d94eb968b8f03755d856310470e1803b89152d110f3133eac6dd"
+        "raw_sha256": "923d6d7eb769823a246c77707938bec1520c029dda1a8efb480f915bf2fb585c",
+        "next_mae": 31.176,
+        "sha256": "6d7e4b528dc6d75f9d0bab60ccb1132253ac1144717139c957d0e711fd16c6f9"
       }
     ],
     "video": {
-      "length": 39,
+      "length": 22,
       "guides": [
         [
           0,
           "front_right_contact"
         ],
         [
-          9,
-          "front_left_pass"
+          5,
+          "front_close_right"
         ],
         [
-          19,
+          11,
           "front_left_contact"
         ],
         [
-          29,
-          "front_right_pass"
+          16,
+          "front_close_left"
         ],
         [
-          38,
+          21,
           "front_right_contact"
         ]
       ],
       "scale": 6,
       "seed": 695210,
       "steps": 4,
-      "motion": "In a fixed frontal view, the mage walks straight towards the viewer in place at a steady pace. Two short alternating steps in {duration} seconds. The screen-left foot bears the weight, the opposite heel rolls forward onto its own track and takes the weight, then the first foot lifts and returns. Her shoulders rise and fall a little with the two steps. The long dress follows her body. The low dragon tail stays curled to screen left, retaining its round shape, moving a little with her hips. Her heavy locks follow her head and the open book moves slightly on her right in the image. Keep her peach face completely blank. Her hands, distance and heading remain the same."
+      "motion": "Fixed front view. She walks delicately toward the viewer in place with the short measured stride of a lady holding a long dress. One smooth cycle of two quiet steps in {duration} seconds. Small peach feet pass very close together under the gold-edged hem, each one skimming the floor just past its neighbor. Each ankle barely peeks below the dress. The head is upright and steady, with the smallest settling motion at footfall. The narrow skirt grazes the ankles, its gold scallops lifting and settling softly, her white hair ends follow a moment later. Her round dragon tail keeps its compact curl low to the left. The floating book is held quietly beside her. Her peach face stays blank, the mitten hands keep their pose."
     },
     "selection": [
       0,
-      6,
-      9,
+      3,
+      4,
+      5,
+      10,
       11,
+      12,
       13,
       15,
+      16,
       19,
-      22,
-      26,
-      30,
-      32,
-      35
+      20
     ],
     "origin": "comfy_history",
-    "length": 39,
+    "length": 22,
     "guides": [
       [
         0,
         "front_right_contact"
       ],
       [
-        9,
-        "front_left_pass"
+        5,
+        "front_close_right"
       ],
       [
-        19,
+        11,
         "front_left_contact"
       ],
       [
-        29,
-        "front_right_pass"
+        16,
+        "front_close_left"
       ],
       [
-        38,
+        21,
         "front_right_contact"
       ]
     ],
-    "prompt": "How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot 1) aligns with the 1.62-second mark of the target video.\n\nintegrated_multimodal_description: [Shot 1] A locked-off full-body shot of a single hand-inked 2D fantasy game sprite with clean dark outlines and flat cel shading. A tiny white-haired mage with exactly two upturned white horns and a completely blank, featureless peach face under heavy bangs. Her long white hair falls from her head in three broad pointed locks. A separate thick white dragon tail grows from the small of her back and curls up to a tapered tip on screen left, outlined separately below the hair. Her outfit is a white capelet, a plain neck bow, long white sleeves, a narrow gold belt, a gold-edged scalloped white overdress and a long split back hem. Only two small warm peach ankles and rounded bare feet peek out below the hem. Her mitten hands rest by her chin and waist. A separate open navy book with ivory pages and one gold four-point star floats beside her on screen right. In a fixed frontal view, the mage walks straight towards the viewer in place at a steady pace. Two short alternating steps in 1.62 seconds. The screen-left foot bears the weight, the opposite heel rolls forward onto its own track and takes the weight, then the first foot lifts and returns. Her shoulders rise and fall a little with the two steps. The long dress follows her body. The low dragon tail stays curled to screen left, retaining its round shape, moving a little with her hips. Her heavy locks follow her head and the open book moves slightly on her right in the image. Keep her peach face completely blank. Her hands, distance and heading remain the same. The full silhouette stays in the frame at a constant scale. The background is completely uniform saturated chroma-key green from edge to edge, without a ground line, cast shadow, other figures or text. The light and camera remain fixed.\n\noverall_soundscape: Silence.\n\nnon_diegetic_music: N/A"
+    "prompt": "How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot 1) aligns with the 0.92-second mark of the target video.\n\nintegrated_multimodal_description: [Shot 1] A locked-off full-body shot of a single hand-inked 2D fantasy game sprite with clean dark outlines and flat cel shading. A tiny white-haired mage with exactly two upturned white horns and a completely blank, featureless peach face under heavy bangs. Her long white hair falls from her head in three broad pointed locks. A separate thick white dragon tail grows from the small of her back and curls up to a tapered tip on screen left, outlined separately below the hair. Her outfit is a white capelet, a plain neck bow, long white sleeves, a narrow gold belt, a gold-edged scalloped white overdress and a long split back hem. Only two small warm peach ankles and rounded bare feet peek out below the hem. Her mitten hands rest by her chin and waist. A separate open navy book with ivory pages and one gold four-point star floats beside her on screen right. Fixed front view. She walks delicately toward the viewer in place with the short measured stride of a lady holding a long dress. One smooth cycle of two quiet steps in 0.92 seconds. Small peach feet pass very close together under the gold-edged hem, each one skimming the floor just past its neighbor. Each ankle barely peeks below the dress. The head is upright and steady, with the smallest settling motion at footfall. The narrow skirt grazes the ankles, its gold scallops lifting and settling softly, her white hair ends follow a moment later. Her round dragon tail keeps its compact curl low to the left. The floating book is held quietly beside her. Her peach face stays blank, the mitten hands keep their pose. The full silhouette stays in the frame at a constant scale. The background is completely uniform saturated chroma-key green from edge to edge, without a ground line, cast shadow, other figures or text. The light and camera remain fixed.\n\noverall_soundscape: Silence.\n\nnon_diegetic_music: N/A"
   },
   {
     "action": "walkingUp",
-    "job": "starbook_back_15",
-    "source": "2d1a9d68b3e72df1e064817b2ca554bcbcea0854b061221ce71de5fb53414b58",
+    "job": "starbook_back_16",
+    "source": "51bd1f6c0fba5bec68cb157562c943c3494a1e6a356e19343424298ebe7049b8",
     "frames": [
       {
         "key": "dusk_starbook_0026",
@@ -715,7 +715,7 @@
         "plate": [
           2,
           244,
-          1
+          2
         ],
         "edge_pixels": 0,
         "parts": 2,
@@ -725,177 +725,39 @@
           130,
           127
         ],
-        "raw_sha256": "fec0ef6d38bb2abd9aed5f5c1308a73069e0dbf7dedff1cc10ac9b15ec25675a",
-        "next_mae": 21.868,
-        "sha256": "1f567f20b3b690fd732bc6d0844d6a3f4b9d7b1c48fcf07971a1188290250cde"
+        "raw_sha256": "fd072fc9ec864d30aa50b1f41c0cb183bb8ba6101a74e1f28c0ab7a89083258f",
+        "next_mae": 17.745,
+        "sha256": "9fe81cf0038b222f69e1308f7f68e6c828d43909553759bd9f1778cd9ac4dff8"
       },
       {
         "key": "dusk_starbook_0027",
         "ticks": 2,
         "tick": 2,
         "pose": null,
-        "frame": 1,
+        "frame": 2,
         "plate": [
-          2,
-          245,
-          0
+          3,
+          244,
+          1
         ],
         "edge_pixels": 0,
         "parts": 2,
         "bbox": [
           50,
-          34,
+          33,
           129,
           127
         ],
-        "raw_sha256": "77826b3a4fdfa501ad5ab9f520f11a8c976e8ca85fc4b9fc11db9c98886f0491",
-        "next_mae": 35.993,
-        "sha256": "9cd61736a49ba82fabdba68cd891beb152b7da395a1b8d344d906d94ea105b17"
+        "raw_sha256": "4f8f843e2c8fae669c00768c4650f8cc0711ee7956fa9e9c355f17bf80944a3c",
+        "next_mae": 46.835,
+        "sha256": "6acabad03e04ac7e768b9006a750ac518f696e73239bcd3735f0591c24267b6f"
       },
       {
         "key": "dusk_starbook_0028",
         "ticks": 2,
         "tick": 4,
         "pose": null,
-        "frame": 2,
-        "plate": [
-          2,
-          244,
-          1
-        ],
-        "edge_pixels": 0,
-        "parts": 2,
-        "bbox": [
-          50,
-          35,
-          128,
-          128
-        ],
-        "raw_sha256": "05230b7179d02ad524658aff1af67c6476c20405de3f26abf3f126d105a8d7fb",
-        "next_mae": 49.878,
-        "sha256": "3384f81be5cb0ff330fc83dfebf405b3b9d951827679ebbb8f86e89de9ab2f68"
-      },
-      {
-        "key": "dusk_starbook_0029",
-        "ticks": 2,
-        "tick": 6,
-        "pose": null,
         "frame": 4,
-        "plate": [
-          3,
-          244,
-          1
-        ],
-        "edge_pixels": 0,
-        "parts": 2,
-        "bbox": [
-          49,
-          36,
-          127,
-          128
-        ],
-        "raw_sha256": "5ea62e8f494f45a479d335e985935ce41b733b564ad73264fac5b3f07ec1ff10",
-        "next_mae": 33.009,
-        "sha256": "f0160f4ccb7fbafb853c1e4f5d3bea55bbb00ce080e2b2e0f6f7cc0d11eb9775"
-      },
-      {
-        "key": "dusk_starbook_0030",
-        "ticks": 2,
-        "tick": 8,
-        "pose": null,
-        "frame": 6,
-        "plate": [
-          3,
-          245,
-          1
-        ],
-        "edge_pixels": 0,
-        "parts": 2,
-        "bbox": [
-          48,
-          36,
-          129,
-          126
-        ],
-        "raw_sha256": "87db740e431b143386e80a4639922fbef3cd62c188cdc0baac36aed7fddaf706",
-        "next_mae": 49.121,
-        "sha256": "c228055b41bf63df80906f0cb6c5805eb2ee28592f93219a47cd9e80e6a18c93"
-      },
-      {
-        "key": "dusk_starbook_0031",
-        "ticks": 2,
-        "tick": 10,
-        "pose": null,
-        "frame": 8,
-        "plate": [
-          3,
-          245,
-          1
-        ],
-        "edge_pixels": 0,
-        "parts": 2,
-        "bbox": [
-          49,
-          34,
-          130,
-          125
-        ],
-        "raw_sha256": "9b39f34027ed41f752a2863d1208838b1d40284de4d18022c9d7ea0b6de24a5f",
-        "next_mae": 55.211,
-        "sha256": "5f073a40727188913696f3524acff537169882c5683a9c2fc16919b32abc2ac9"
-      },
-      {
-        "key": "dusk_starbook_0032",
-        "ticks": 2,
-        "tick": 12,
-        "pose": null,
-        "frame": 10,
-        "plate": [
-          2,
-          244,
-          1
-        ],
-        "edge_pixels": 0,
-        "parts": 2,
-        "bbox": [
-          50,
-          33,
-          130,
-          126
-        ],
-        "raw_sha256": "b2f3f67e49ebd419b0bfff033aa2102cf68d94a82eed76efdab3e81181090c06",
-        "next_mae": 11.65,
-        "sha256": "9c8074d179958c9b38d140e95e9ab0c534f14f5536783ebbf188c66b12cd400c"
-      },
-      {
-        "key": "dusk_starbook_0033",
-        "ticks": 2,
-        "tick": 14,
-        "pose": null,
-        "frame": 11,
-        "plate": [
-          2,
-          244,
-          1
-        ],
-        "edge_pixels": 0,
-        "parts": 2,
-        "bbox": [
-          50,
-          33,
-          130,
-          126
-        ],
-        "raw_sha256": "5b420a2a85752741d87b214915cf93f9915028ef6596223caf75195059049cd0",
-        "next_mae": 46.264,
-        "sha256": "f416212e4d8b8fc46b4faa37e6879baff0478f51a4ff7d73fbe42a69b24a8ef4"
-      },
-      {
-        "key": "dusk_starbook_0034",
-        "ticks": 2,
-        "tick": 16,
-        "pose": null,
-        "frame": 12,
         "plate": [
           3,
           244,
@@ -905,66 +767,112 @@
         "parts": 1,
         "bbox": [
           50,
-          34,
+          35,
+          129,
+          128
+        ],
+        "raw_sha256": "2ba844fb553af22ab5a72f6e01f1b171945fa31c41bec82510e841d8d00831e5",
+        "next_mae": 45.885,
+        "sha256": "71a3ee9aa25201715ac77f55f9549352527a5a122e20667e6808a1075171f48d"
+      },
+      {
+        "key": "dusk_starbook_0029",
+        "ticks": 2,
+        "tick": 6,
+        "pose": null,
+        "frame": 6,
+        "plate": [
+          3,
+          244,
+          2
+        ],
+        "edge_pixels": 0,
+        "parts": 1,
+        "bbox": [
+          51,
+          37,
+          130,
+          128
+        ],
+        "raw_sha256": "5191878f15683ce5515453ee3176c3da5d7ffe268f798eedf4ad79a60893979e",
+        "next_mae": 42.272,
+        "sha256": "a9cd6d8e9a3ef9b42c8cde1a14e7af558056e1466696d7fddacf171e21a1d725"
+      },
+      {
+        "key": "dusk_starbook_0030",
+        "ticks": 2,
+        "tick": 8,
+        "pose": null,
+        "frame": 9,
+        "plate": [
+          2,
+          244,
+          1
+        ],
+        "edge_pixels": 0,
+        "parts": 1,
+        "bbox": [
+          51,
+          36,
+          131,
+          126
+        ],
+        "raw_sha256": "bb610a835141b41c23edd0c01d04d73a5347cbe1a5cb0c7902ccf0aacad2d941",
+        "next_mae": 34.777,
+        "sha256": "ebd021a2314f0544ca230f18dbcb92de6defeaabd6a6ac1631003c8e98f3e59c"
+      },
+      {
+        "key": "dusk_starbook_0031",
+        "ticks": 2,
+        "tick": 10,
+        "pose": null,
+        "frame": 10,
+        "plate": [
+          2,
+          244,
+          1
+        ],
+        "edge_pixels": 0,
+        "parts": 1,
+        "bbox": [
+          50,
+          35,
+          130,
+          127
+        ],
+        "raw_sha256": "f7a3db64e683726ba061753d0df8029bab5a468dc380e66563969160aab8784a",
+        "next_mae": 49.326,
+        "sha256": "8d685531d0eb2925a798411a56b9f1e4a8aaa99d3a5bad6c97f60b45c650954f"
+      },
+      {
+        "key": "dusk_starbook_0032",
+        "ticks": 2,
+        "tick": 12,
+        "pose": null,
+        "frame": 12,
+        "plate": [
+          3,
+          243,
+          2
+        ],
+        "edge_pixels": 0,
+        "parts": 2,
+        "bbox": [
+          50,
+          33,
           128,
           127
         ],
-        "raw_sha256": "f80ee73d9b43690d4443315153657f751a7301649bd5854ebfc0b6edc9631be7",
-        "next_mae": 49.852,
-        "sha256": "8ff715cd3274757967c4176b0c9bc6ceb121c41a2ce24aae36393fda6660b1e2"
+        "raw_sha256": "a9dd0403b42b5d9345142f68b4079631d1ce9c34a23615e53b93eb813c607a7d",
+        "next_mae": 13.732,
+        "sha256": "3130cd33284fb6303a233713e5d6438d503bfb158cc2db2431d52a8a6d5e4136"
       },
       {
-        "key": "dusk_starbook_0035",
+        "key": "dusk_starbook_0033",
         "ticks": 2,
-        "tick": 18,
+        "tick": 14,
         "pose": null,
-        "frame": 14,
-        "plate": [
-          3,
-          244,
-          1
-        ],
-        "edge_pixels": 0,
-        "parts": 2,
-        "bbox": [
-          49,
-          36,
-          127,
-          128
-        ],
-        "raw_sha256": "26dc188d1b12edc60ad58aedecff2c9fd4dfb260590561a964610f2455acdaea",
-        "next_mae": 30.699,
-        "sha256": "8ac7c1fbf57c231bcf07050a625edc3183c146ac8256963094d42cc2ecb7afc6"
-      },
-      {
-        "key": "dusk_starbook_0036",
-        "ticks": 2,
-        "tick": 20,
-        "pose": null,
-        "frame": 16,
-        "plate": [
-          3,
-          244,
-          1
-        ],
-        "edge_pixels": 0,
-        "parts": 2,
-        "bbox": [
-          48,
-          37,
-          128,
-          128
-        ],
-        "raw_sha256": "12c219d75483c7f546d58482153ba3b19c2640d80aebc7fedc3baadc92a7734b",
-        "next_mae": 57.783,
-        "sha256": "e50d828ff3f74279deb4c9d999aae67a28e03b22541d17bdbb0e63f83eaa805d"
-      },
-      {
-        "key": "dusk_starbook_0037",
-        "ticks": 2,
-        "tick": 22,
-        "pose": null,
-        "frame": 19,
+        "frame": 13,
         "plate": [
           2,
           244,
@@ -974,13 +882,105 @@
         "parts": 2,
         "bbox": [
           49,
-          34,
-          130,
-          125
+          33,
+          128,
+          128
         ],
-        "raw_sha256": "3a458502c9d7ade408107fa286cb041bd984087612be1d3ec256d3ed24e15c1b",
-        "next_mae": 44.75,
-        "sha256": "29a54305b75f1a829d11cf63e71ecc48a9924ac7eb55a58bb3dfc838aa522c3f"
+        "raw_sha256": "69041ec4001e72186e5d909a4a65fd9fe057c8ea80d0cddace6a8aba58acaaa9",
+        "next_mae": 32.011,
+        "sha256": "a96e88830c852d2845a583444738026298d66406a51ec6a026f8dbe32e1013a6"
+      },
+      {
+        "key": "dusk_starbook_0034",
+        "ticks": 2,
+        "tick": 16,
+        "pose": null,
+        "frame": 14,
+        "plate": [
+          3,
+          244,
+          2
+        ],
+        "edge_pixels": 0,
+        "parts": 2,
+        "bbox": [
+          49,
+          34,
+          128,
+          128
+        ],
+        "raw_sha256": "e77f14b835db111de8d2ba966431da68ffd3a61555a16d74ec4eb8ea3b713bfc",
+        "next_mae": 51.374,
+        "sha256": "9ce8d4b49e2362bbc9b126e12e2fffefb734078fb18a17ebca00a85ef796439f"
+      },
+      {
+        "key": "dusk_starbook_0035",
+        "ticks": 2,
+        "tick": 18,
+        "pose": null,
+        "frame": 16,
+        "plate": [
+          3,
+          243,
+          2
+        ],
+        "edge_pixels": 0,
+        "parts": 2,
+        "bbox": [
+          49,
+          36,
+          129,
+          128
+        ],
+        "raw_sha256": "fca34577cc2ec9151e24e56012fe60936a22024abdc6f511f0b65da6bed9ab07",
+        "next_mae": 37.821,
+        "sha256": "47a8efa61577aec5621397f48bc68758c27883cb7ea234a345d6a228ebcecd90"
+      },
+      {
+        "key": "dusk_starbook_0036",
+        "ticks": 2,
+        "tick": 20,
+        "pose": null,
+        "frame": 19,
+        "plate": [
+          2,
+          243,
+          1
+        ],
+        "edge_pixels": 0,
+        "parts": 2,
+        "bbox": [
+          50,
+          36,
+          131,
+          126
+        ],
+        "raw_sha256": "7409e2d50b75d7b8f48b79bcd2506c7441e9faf99a959fd5b37233f8a19d45e6",
+        "next_mae": 47.154,
+        "sha256": "a368ed90f37bd08cc3a94fc3fb4aa1861c66badf803688fb5bb99f954f016b0f"
+      },
+      {
+        "key": "dusk_starbook_0037",
+        "ticks": 2,
+        "tick": 22,
+        "pose": null,
+        "frame": 20,
+        "plate": [
+          2,
+          243,
+          1
+        ],
+        "edge_pixels": 0,
+        "parts": 1,
+        "bbox": [
+          50,
+          35,
+          130,
+          126
+        ],
+        "raw_sha256": "f302fe8a66afb063d66b8e90e588a65c08340357d9cf34e1bddd9badde16822e",
+        "next_mae": 34.158,
+        "sha256": "a31b7090fb143e4524db9f78f1c0250a6ae63c9a1c5efc8b0b565e62f4d849f0"
       }
     ],
     "video": {
@@ -988,53 +988,53 @@
       "guides": [
         [
           0,
-          "back_right_contact"
+          "back_right_pass"
         ],
         [
           11,
-          "back_left_contact"
+          "back_left_pass"
         ],
         [
           21,
-          "back_right_contact"
+          "back_right_pass"
         ]
       ],
       "scale": 6,
       "seed": 839003,
       "steps": 4,
-      "motion": "Directly from behind, she walks straight away in place for one two-step cycle in {duration} seconds. With each short step the scalloped edge of her skirt kicks out softly over the moving leg, ripples across and falls back, then flutters out over the other leg. The loose ends of her hair spring up and fan apart with a little delay, bouncing back down over her gold belt, twice. Only the fabric and the loose locks flutter. Her head stays upright and centered with the horns level. Her feet alternate on parallel tracks. The right heel lifts, then the left heel lifts. Her small curled tail stays up on the right, clear of the feet. The book bobs gently. Fixed rear view.",
+      "motion": "Fixed rear view. She takes two tiny, demure steps straight away from us, walking in place for one seamless cycle of {duration} seconds. A modest unhurried gait, knees together under the long dress. Her small heels pass close to the floor on two narrow parallel tracks. First one heel shows just behind the scalloped edge, then the other. The skirt opens slightly over each moving ankle and settles again, its gold edge rippling softly. The three loose locks of hair fan out a little and fall back a moment later. Her head stays centered, upright and almost level. The little crescent tail remains curled up close to her waist on screen right with a mild bounce at the tip. The open book nods gently. Her back faces us throughout.",
       "look": "Rear view of a little white-haired mage with two tiny white horns and a white flared dress with a gold belt and scalloped hem. Three soft pointed white locks end freely at the belt. A separate thick white dragon tail grows from the lower back below the hair, curled up on screen right in a compact crescent. Both peach heels are visible below the skirt. A floating open navy book with cream pages on screen left."
     },
     "selection": [
       0,
-      1,
       2,
       4,
       6,
-      8,
+      9,
       10,
-      11,
       12,
+      13,
       14,
       16,
-      19
+      19,
+      20
     ],
     "origin": "comfy_history",
     "length": 22,
     "guides": [
       [
         0,
-        "back_right_contact"
+        "back_right_pass"
       ],
       [
         11,
-        "back_left_contact"
+        "back_left_pass"
       ],
       [
         21,
-        "back_right_contact"
+        "back_right_pass"
       ]
     ],
-    "prompt": "How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot 1) aligns with the 0.92-second mark of the target video.\n\nintegrated_multimodal_description: [Shot 1] A locked-off full-body shot of a single hand-inked 2D fantasy game sprite with clean dark outlines and flat cel shading. Rear view of a little white-haired mage with two tiny white horns and a white flared dress with a gold belt and scalloped hem. Three soft pointed white locks end freely at the belt. A separate thick white dragon tail grows from the lower back below the hair, curled up on screen right in a compact crescent. Both peach heels are visible below the skirt. A floating open navy book with cream pages on screen left. Directly from behind, she walks straight away in place for one two-step cycle in 0.92 seconds. With each short step the scalloped edge of her skirt kicks out softly over the moving leg, ripples across and falls back, then flutters out over the other leg. The loose ends of her hair spring up and fan apart with a little delay, bouncing back down over her gold belt, twice. Only the fabric and the loose locks flutter. Her head stays upright and centered with the horns level. Her feet alternate on parallel tracks. The right heel lifts, then the left heel lifts. Her small curled tail stays up on the right, clear of the feet. The book bobs gently. Fixed rear view. The full silhouette stays in the frame at a constant scale. The background is completely uniform saturated chroma-key green from edge to edge, without a ground line, cast shadow, other figures or text. The light and camera remain fixed.\n\noverall_soundscape: Silence.\n\nnon_diegetic_music: N/A"
+    "prompt": "How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot 1) aligns with the 0.92-second mark of the target video.\n\nintegrated_multimodal_description: [Shot 1] A locked-off full-body shot of a single hand-inked 2D fantasy game sprite with clean dark outlines and flat cel shading. Rear view of a little white-haired mage with two tiny white horns and a white flared dress with a gold belt and scalloped hem. Three soft pointed white locks end freely at the belt. A separate thick white dragon tail grows from the lower back below the hair, curled up on screen right in a compact crescent. Both peach heels are visible below the skirt. A floating open navy book with cream pages on screen left. Fixed rear view. She takes two tiny, demure steps straight away from us, walking in place for one seamless cycle of 0.92 seconds. A modest unhurried gait, knees together under the long dress. Her small heels pass close to the floor on two narrow parallel tracks. First one heel shows just behind the scalloped edge, then the other. The skirt opens slightly over each moving ankle and settles again, its gold edge rippling softly. The three loose locks of hair fan out a little and fall back a moment later. Her head stays centered, upright and almost level. The little crescent tail remains curled up close to her waist on screen right with a mild bounce at the tip. The open book nods gently. Her back faces us throughout. The full silhouette stays in the frame at a constant scale. The background is completely uniform saturated chroma-key green from edge to edge, without a ground line, cast shadow, other figures or text. The light and camera remain fixed.\n\noverall_soundscape: Silence.\n\nnon_diegetic_music: N/A"
   }
 ]

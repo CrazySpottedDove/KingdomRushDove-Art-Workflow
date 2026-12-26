@@ -4,11 +4,11 @@
     168
   ],
   "page": [
-    720,
+    672,
     672
   ],
   "trim": [
-    48,
+    49,
     33,
     47,
     40
@@ -17,217 +17,217 @@
     "dusk_starbook_0002": [
       8,
       8,
-      97,
+      96,
       95
     ],
     "dusk_starbook_0003": [
-      128,
+      120,
       8,
-      97,
+      96,
       95
     ],
     "dusk_starbook_0004": [
-      248,
+      232,
       8,
-      97,
+      96,
       95
     ],
     "dusk_starbook_0005": [
-      368,
+      344,
       8,
-      97,
+      96,
       95
     ],
     "dusk_starbook_0006": [
-      488,
+      456,
       8,
-      97,
+      96,
       95
     ],
     "dusk_starbook_0007": [
-      608,
+      568,
       8,
-      97,
+      96,
       95
     ],
     "dusk_starbook_0008": [
       8,
       120,
-      97,
+      96,
       95
     ],
     "dusk_starbook_0009": [
-      128,
       120,
-      97,
+      120,
+      96,
       95
     ],
     "dusk_starbook_0010": [
-      248,
+      232,
       120,
-      97,
+      96,
       95
     ],
     "dusk_starbook_0011": [
-      368,
+      344,
       120,
-      97,
+      96,
       95
     ],
     "dusk_starbook_0012": [
-      488,
+      456,
       120,
-      97,
+      96,
       95
     ],
     "dusk_starbook_0013": [
-      608,
+      568,
       120,
-      97,
+      96,
       95
     ],
     "dusk_starbook_0014": [
       8,
       232,
-      97,
+      96,
       95
     ],
     "dusk_starbook_0015": [
-      128,
+      120,
       232,
-      97,
+      96,
       95
     ],
     "dusk_starbook_0016": [
-      248,
       232,
-      97,
+      232,
+      96,
       95
     ],
     "dusk_starbook_0017": [
-      368,
+      344,
       232,
-      97,
+      96,
       95
     ],
     "dusk_starbook_0018": [
-      488,
+      456,
       232,
-      97,
+      96,
       95
     ],
     "dusk_starbook_0019": [
-      608,
+      568,
       232,
-      97,
+      96,
       95
     ],
     "dusk_starbook_0020": [
       8,
       344,
-      97,
+      96,
       95
     ],
     "dusk_starbook_0021": [
-      128,
+      120,
       344,
-      97,
+      96,
       95
     ],
     "dusk_starbook_0022": [
-      248,
+      232,
       344,
-      97,
+      96,
       95
     ],
     "dusk_starbook_0023": [
-      368,
       344,
-      97,
+      344,
+      96,
       95
     ],
     "dusk_starbook_0024": [
-      488,
+      456,
       344,
-      97,
+      96,
       95
     ],
     "dusk_starbook_0025": [
-      608,
+      568,
       344,
-      97,
+      96,
       95
     ],
     "dusk_starbook_0026": [
       8,
       456,
-      97,
+      96,
       95
     ],
     "dusk_starbook_0027": [
-      128,
+      120,
       456,
-      97,
+      96,
       95
     ],
     "dusk_starbook_0028": [
-      248,
+      232,
       456,
-      97,
+      96,
       95
     ],
     "dusk_starbook_0029": [
-      368,
+      344,
       456,
-      97,
+      96,
       95
     ],
     "dusk_starbook_0030": [
-      488,
       456,
-      97,
+      456,
+      96,
       95
     ],
     "dusk_starbook_0031": [
-      608,
+      568,
       456,
-      97,
+      96,
       95
     ],
     "dusk_starbook_0032": [
       8,
       568,
-      97,
+      96,
       95
     ],
     "dusk_starbook_0033": [
-      128,
+      120,
       568,
-      97,
+      96,
       95
     ],
     "dusk_starbook_0034": [
-      248,
+      232,
       568,
-      97,
+      96,
       95
     ],
     "dusk_starbook_0035": [
-      368,
+      344,
       568,
-      97,
+      96,
       95
     ],
     "dusk_starbook_0036": [
-      488,
+      456,
       568,
-      97,
+      96,
       95
     ],
     "dusk_starbook_0037": [
-      608,
       568,
-      97,
+      568,
+      96,
       95
     ]
   },
@@ -396,67 +396,67 @@
           "key": "dusk_starbook_0015",
           "ticks": 2,
           "tick": 2,
-          "frame": 6
+          "frame": 3
         },
         {
           "key": "dusk_starbook_0016",
           "ticks": 2,
           "tick": 4,
-          "frame": 9
+          "frame": 4
         },
         {
           "key": "dusk_starbook_0017",
           "ticks": 2,
           "tick": 6,
-          "frame": 11
+          "frame": 5
         },
         {
           "key": "dusk_starbook_0018",
           "ticks": 2,
           "tick": 8,
-          "frame": 13
+          "frame": 10
         },
         {
           "key": "dusk_starbook_0019",
           "ticks": 2,
           "tick": 10,
-          "frame": 15
+          "frame": 11
         },
         {
           "key": "dusk_starbook_0020",
           "ticks": 2,
           "tick": 12,
-          "frame": 19
+          "frame": 12
         },
         {
           "key": "dusk_starbook_0021",
           "ticks": 2,
           "tick": 14,
-          "frame": 22
+          "frame": 13
         },
         {
           "key": "dusk_starbook_0022",
           "ticks": 2,
           "tick": 16,
-          "frame": 26
+          "frame": 15
         },
         {
           "key": "dusk_starbook_0023",
           "ticks": 2,
           "tick": 18,
-          "frame": 30
+          "frame": 16
         },
         {
           "key": "dusk_starbook_0024",
           "ticks": 2,
           "tick": 20,
-          "frame": 32
+          "frame": 19
         },
         {
           "key": "dusk_starbook_0025",
           "ticks": 2,
           "tick": 22,
-          "frame": 35
+          "frame": 20
         }
       ],
       "order": [
@@ -485,32 +485,32 @@
         "dusk_starbook_0025",
         "dusk_starbook_0025"
       ],
-      "job": "starbook_front_06",
+      "job": "starbook_front_08",
       "guides": [
         [
           0,
           "front_right_contact"
         ],
         [
-          9,
-          "front_left_pass"
+          5,
+          "front_close_right"
         ],
         [
-          19,
+          11,
           "front_left_contact"
         ],
         [
-          29,
-          "front_right_pass"
+          16,
+          "front_close_left"
         ],
         [
-          38,
+          21,
           "front_right_contact"
         ]
       ],
-      "prompt": "How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot 1) aligns with the 1.62-second mark of the target video.\n\nintegrated_multimodal_description: [Shot 1] A locked-off full-body shot of a single hand-inked 2D fantasy game sprite with clean dark outlines and flat cel shading. A tiny white-haired mage with exactly two upturned white horns and a completely blank, featureless peach face under heavy bangs. Her long white hair falls from her head in three broad pointed locks. A separate thick white dragon tail grows from the small of her back and curls up to a tapered tip on screen left, outlined separately below the hair. Her outfit is a white capelet, a plain neck bow, long white sleeves, a narrow gold belt, a gold-edged scalloped white overdress and a long split back hem. Only two small warm peach ankles and rounded bare feet peek out below the hem. Her mitten hands rest by her chin and waist. A separate open navy book with ivory pages and one gold four-point star floats beside her on screen right. In a fixed frontal view, the mage walks straight towards the viewer in place at a steady pace. Two short alternating steps in 1.62 seconds. The screen-left foot bears the weight, the opposite heel rolls forward onto its own track and takes the weight, then the first foot lifts and returns. Her shoulders rise and fall a little with the two steps. The long dress follows her body. The low dragon tail stays curled to screen left, retaining its round shape, moving a little with her hips. Her heavy locks follow her head and the open book moves slightly on her right in the image. Keep her peach face completely blank. Her hands, distance and heading remain the same. The full silhouette stays in the frame at a constant scale. The background is completely uniform saturated chroma-key green from edge to edge, without a ground line, cast shadow, other figures or text. The light and camera remain fixed.\n\noverall_soundscape: Silence.\n\nnon_diegetic_music: N/A",
+      "prompt": "How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot 1) aligns with the 0.92-second mark of the target video.\n\nintegrated_multimodal_description: [Shot 1] A locked-off full-body shot of a single hand-inked 2D fantasy game sprite with clean dark outlines and flat cel shading. A tiny white-haired mage with exactly two upturned white horns and a completely blank, featureless peach face under heavy bangs. Her long white hair falls from her head in three broad pointed locks. A separate thick white dragon tail grows from the small of her back and curls up to a tapered tip on screen left, outlined separately below the hair. Her outfit is a white capelet, a plain neck bow, long white sleeves, a narrow gold belt, a gold-edged scalloped white overdress and a long split back hem. Only two small warm peach ankles and rounded bare feet peek out below the hem. Her mitten hands rest by her chin and waist. A separate open navy book with ivory pages and one gold four-point star floats beside her on screen right. Fixed front view. She walks delicately toward the viewer in place with the short measured stride of a lady holding a long dress. One smooth cycle of two quiet steps in 0.92 seconds. Small peach feet pass very close together under the gold-edged hem, each one skimming the floor just past its neighbor. Each ankle barely peeks below the dress. The head is upright and steady, with the smallest settling motion at footfall. The narrow skirt grazes the ankles, its gold scallops lifting and settling softly, her white hair ends follow a moment later. Her round dragon tail keeps its compact curl low to the left. The floating book is held quietly beside her. Her peach face stays blank, the mitten hands keep their pose. The full silhouette stays in the frame at a constant scale. The background is completely uniform saturated chroma-key green from edge to edge, without a ground line, cast shadow, other figures or text. The light and camera remain fixed.\n\noverall_soundscape: Silence.\n\nnon_diegetic_music: N/A",
       "origin": "comfy_history",
-      "length": 39,
+      "length": 22,
       "storyboard": true
     },
     "walkingUp": {
@@ -532,67 +532,67 @@
           "key": "dusk_starbook_0027",
           "ticks": 2,
           "tick": 2,
-          "frame": 1
+          "frame": 2
         },
         {
           "key": "dusk_starbook_0028",
           "ticks": 2,
           "tick": 4,
-          "frame": 2
+          "frame": 4
         },
         {
           "key": "dusk_starbook_0029",
           "ticks": 2,
           "tick": 6,
-          "frame": 4
+          "frame": 6
         },
         {
           "key": "dusk_starbook_0030",
           "ticks": 2,
           "tick": 8,
-          "frame": 6
+          "frame": 9
         },
         {
           "key": "dusk_starbook_0031",
           "ticks": 2,
           "tick": 10,
-          "frame": 8
+          "frame": 10
         },
         {
           "key": "dusk_starbook_0032",
           "ticks": 2,
           "tick": 12,
-          "frame": 10
+          "frame": 12
         },
         {
           "key": "dusk_starbook_0033",
           "ticks": 2,
           "tick": 14,
-          "frame": 11
+          "frame": 13
         },
         {
           "key": "dusk_starbook_0034",
           "ticks": 2,
           "tick": 16,
-          "frame": 12
+          "frame": 14
         },
         {
           "key": "dusk_starbook_0035",
           "ticks": 2,
           "tick": 18,
-          "frame": 14
+          "frame": 16
         },
         {
           "key": "dusk_starbook_0036",
           "ticks": 2,
           "tick": 20,
-          "frame": 16
+          "frame": 19
         },
         {
           "key": "dusk_starbook_0037",
           "ticks": 2,
           "tick": 22,
-          "frame": 19
+          "frame": 20
         }
       ],
       "order": [
@@ -621,27 +621,27 @@
         "dusk_starbook_0037",
         "dusk_starbook_0037"
       ],
-      "job": "starbook_back_15",
+      "job": "starbook_back_16",
       "guides": [
         [
           0,
-          "back_right_contact"
+          "back_right_pass"
         ],
         [
           11,
-          "back_left_contact"
+          "back_left_pass"
         ],
         [
           21,
-          "back_right_contact"
+          "back_right_pass"
         ]
       ],
-      "prompt": "How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot 1) aligns with the 0.92-second mark of the target video.\n\nintegrated_multimodal_description: [Shot 1] A locked-off full-body shot of a single hand-inked 2D fantasy game sprite with clean dark outlines and flat cel shading. Rear view of a little white-haired mage with two tiny white horns and a white flared dress with a gold belt and scalloped hem. Three soft pointed white locks end freely at the belt. A separate thick white dragon tail grows from the lower back below the hair, curled up on screen right in a compact crescent. Both peach heels are visible below the skirt. A floating open navy book with cream pages on screen left. Directly from behind, she walks straight away in place for one two-step cycle in 0.92 seconds. With each short step the scalloped edge of her skirt kicks out softly over the moving leg, ripples across and falls back, then flutters out over the other leg. The loose ends of her hair spring up and fan apart with a little delay, bouncing back down over her gold belt, twice. Only the fabric and the loose locks flutter. Her head stays upright and centered with the horns level. Her feet alternate on parallel tracks. The right heel lifts, then the left heel lifts. Her small curled tail stays up on the right, clear of the feet. The book bobs gently. Fixed rear view. The full silhouette stays in the frame at a constant scale. The background is completely uniform saturated chroma-key green from edge to edge, without a ground line, cast shadow, other figures or text. The light and camera remain fixed.\n\noverall_soundscape: Silence.\n\nnon_diegetic_music: N/A",
+      "prompt": "How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot 1) aligns with the 0.92-second mark of the target video.\n\nintegrated_multimodal_description: [Shot 1] A locked-off full-body shot of a single hand-inked 2D fantasy game sprite with clean dark outlines and flat cel shading. Rear view of a little white-haired mage with two tiny white horns and a white flared dress with a gold belt and scalloped hem. Three soft pointed white locks end freely at the belt. A separate thick white dragon tail grows from the lower back below the hair, curled up on screen right in a compact crescent. Both peach heels are visible below the skirt. A floating open navy book with cream pages on screen left. Fixed rear view. She takes two tiny, demure steps straight away from us, walking in place for one seamless cycle of 0.92 seconds. A modest unhurried gait, knees together under the long dress. Her small heels pass close to the floor on two narrow parallel tracks. First one heel shows just behind the scalloped edge, then the other. The skirt opens slightly over each moving ankle and settles again, its gold edge rippling softly. The three loose locks of hair fan out a little and fall back a moment later. Her head stays centered, upright and almost level. The little crescent tail remains curled up close to her waist on screen right with a mild bounce at the tip. The open book nods gently. Her back faces us throughout. The full silhouette stays in the frame at a constant scale. The background is completely uniform saturated chroma-key green from edge to edge, without a ground line, cast shadow, other figures or text. The light and camera remain fixed.\n\noverall_soundscape: Silence.\n\nnon_diegetic_music: N/A",
       "origin": "comfy_history",
       "length": 22,
       "storyboard": true
     }
   },
   "start": "walkingRightLeft",
-  "sha256": "70f4cf9baa529e70805c8d4591317c4189f2b742061670300e47fd16f49063e3"
+  "sha256": "b7881c01e50eed02c2564a49a203d18af4ced6a253c9cc6f7997453c5204e14a"
 }
