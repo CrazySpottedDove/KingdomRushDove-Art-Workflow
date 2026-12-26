@@ -95,7 +95,7 @@ doveart plan "$project" walkingUp        "${job}_back"
 
 - 打开 `poses.html`。示例四个姿势从逻辑帧 0、6、12、18 起播。一轮共 24 帧，按每秒 30 个逻辑帧播放为 0.8 秒。四格预演用于检查姿态、朝向和脚线。
 - 每个任务中的 `input/` 是色底引导图。`job.json` 记录镜头尺寸、游戏时序、种子和引导位置，`prompt.txt` 是实际提示词，`api.json` 是 ComfyUI 节点图。生成前确认角色和背景色不冲突，漂浮物与身体之间留有空隙。
-- 默认视频引导在第 0、9、19、29、38 帧，最后重复第一姿势。H3 的源片时长和游戏播放时长可以不同。碰到上身僵住、换脚突然跳变，试着只保留两次落脚和结尾，或只约束首尾。示例三向都走两步，以正面为准对齐其他方向的换脚和起伏。每次只重做有问题的方向。详见[动作与选帧](../skills/kingdomrushdove-art/references/motion.md)。
+- 默认视频引导在第 0、9、19、29、38 帧，最后重复第一姿势。H3 的源片时长和游戏播放时长可以不同。碰到上身僵住、换脚突然跳变，试着只保留两次落脚和结尾，或只约束首尾。本例背面在第 0、11、21 帧引导两次落脚和回到首姿，留出裙摆展开、发梢回落的空间。三向都走两步，以正面为准对齐其他方向的换脚和起伏。每次只重做有问题的方向。详见[动作与选帧](../skills/kingdomrushdove-art/references/motion.md)。
 
 ## 5　生成并查看 H3 原片
 
@@ -117,7 +117,7 @@ for view in side front back; do
 done
 ```
 
-先看 `raw/back/` 里的完整绿底 MP4。示例每向 39 帧，源片每秒 24 帧，时长 1.625 秒。**同目录 ZIP 保存每一张无损 PNG**，逐张核验字节，`raw.json` 列出来源和摘要。返回上层看 `back.png` 全帧编号图，星号标出引导帧。先判断原片是否有完整的两步、换重心和回到起点，再选帧。
+先看 `raw/back/` 里的完整绿底 MP4。示例横向和正面各 39 帧，背面 22 帧。源片每秒 24 帧，时长分别为 1.625 秒和约 0.92 秒。**同目录 ZIP 保存每一张无损 PNG**，逐张核验字节，`raw.json` 列出来源和摘要。返回上层看 `back.png` 全帧编号图，星号标出引导帧。先判断原片是否有完整的两步、换重心和回到起点，再选帧。
 
 已经完成的 `render` 再次执行只核对原片。查询超时可保留 `prompt_id.txt` 重跑相同命令。若要换种子、动作或引导，改工程后用新任务名重新 `plan`，保留前一次的选帧作对照。不要手改任务文件或重命名已规划的任务目录。
 
@@ -139,7 +139,7 @@ doveart take "$project" "${job}_side" "$work/takes/side" \
 doveart take "$project" "${job}_front" "$work/takes/front" \
   --frames 0 6 9 11 13 15 19 22 26 30 32 35
 doveart take "$project" "${job}_back" "$work/takes/back" \
-  --frames 0 1 2 3 5 6 12 16 20 21 22 24
+  --frames 0 1 2 4 6 8 10 11 12 14 16 19
 doveart build "$project" "$work/review" \
   --take "$work/takes/side" --take "$work/takes/front" --take "$work/takes/back"
 ```

@@ -1,6 +1,6 @@
 # character.json 工程字段
 
-[三向行走完整文件](../examples/starbook/character.json) 可以直接运行。新角色用 `doveart init` 创建初稿。视频编号、动作时钟和图集帧号各有含义。以示例的背面行走为例，视频第 12 帧被选作第 7 张图，图集帧名为 `dusk_starbook_0032`，从逻辑帧 12 开始显示两帧。
+[三向行走完整文件](../examples/starbook/character.json) 可以直接运行。新角色用 `doveart init` 创建初稿。视频编号、动作时钟和图集帧号各有含义。以示例的背面行走为例，视频第 10 帧被选作第 7 张图，图集帧名为 `dusk_starbook_0032`，从逻辑帧 12 开始显示两帧。
 
 ## 画布和身份
 

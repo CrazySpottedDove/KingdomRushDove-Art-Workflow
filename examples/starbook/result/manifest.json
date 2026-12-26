@@ -4,12 +4,12 @@
     168
   ],
   "page": [
-    672,
+    720,
     672
   ],
   "trim": [
-    50,
-    32,
+    48,
+    33,
     47,
     40
   ],
@@ -17,218 +17,218 @@
     "dusk_starbook_0002": [
       8,
       8,
-      95,
-      96
+      97,
+      95
     ],
     "dusk_starbook_0003": [
-      120,
+      128,
       8,
-      95,
-      96
+      97,
+      95
     ],
     "dusk_starbook_0004": [
-      232,
+      248,
       8,
-      95,
-      96
+      97,
+      95
     ],
     "dusk_starbook_0005": [
-      344,
+      368,
       8,
-      95,
-      96
+      97,
+      95
     ],
     "dusk_starbook_0006": [
-      456,
+      488,
       8,
-      95,
-      96
+      97,
+      95
     ],
     "dusk_starbook_0007": [
-      568,
+      608,
       8,
-      95,
-      96
+      97,
+      95
     ],
     "dusk_starbook_0008": [
       8,
       120,
-      95,
-      96
+      97,
+      95
     ],
     "dusk_starbook_0009": [
+      128,
       120,
-      120,
-      95,
-      96
+      97,
+      95
     ],
     "dusk_starbook_0010": [
-      232,
+      248,
       120,
-      95,
-      96
+      97,
+      95
     ],
     "dusk_starbook_0011": [
-      344,
+      368,
       120,
-      95,
-      96
+      97,
+      95
     ],
     "dusk_starbook_0012": [
-      456,
+      488,
       120,
-      95,
-      96
+      97,
+      95
     ],
     "dusk_starbook_0013": [
-      568,
+      608,
       120,
-      95,
-      96
+      97,
+      95
     ],
     "dusk_starbook_0014": [
       8,
       232,
-      95,
-      96
+      97,
+      95
     ],
     "dusk_starbook_0015": [
-      120,
+      128,
       232,
-      95,
-      96
+      97,
+      95
     ],
     "dusk_starbook_0016": [
+      248,
       232,
-      232,
-      95,
-      96
+      97,
+      95
     ],
     "dusk_starbook_0017": [
-      344,
+      368,
       232,
-      95,
-      96
+      97,
+      95
     ],
     "dusk_starbook_0018": [
-      456,
+      488,
       232,
-      95,
-      96
+      97,
+      95
     ],
     "dusk_starbook_0019": [
-      568,
+      608,
       232,
-      95,
-      96
+      97,
+      95
     ],
     "dusk_starbook_0020": [
       8,
       344,
-      95,
-      96
+      97,
+      95
     ],
     "dusk_starbook_0021": [
-      120,
+      128,
       344,
-      95,
-      96
+      97,
+      95
     ],
     "dusk_starbook_0022": [
-      232,
+      248,
       344,
-      95,
-      96
+      97,
+      95
     ],
     "dusk_starbook_0023": [
+      368,
       344,
-      344,
-      95,
-      96
+      97,
+      95
     ],
     "dusk_starbook_0024": [
-      456,
+      488,
       344,
-      95,
-      96
+      97,
+      95
     ],
     "dusk_starbook_0025": [
-      568,
+      608,
       344,
-      95,
-      96
+      97,
+      95
     ],
     "dusk_starbook_0026": [
       8,
       456,
-      95,
-      96
+      97,
+      95
     ],
     "dusk_starbook_0027": [
-      120,
+      128,
       456,
-      95,
-      96
+      97,
+      95
     ],
     "dusk_starbook_0028": [
-      232,
+      248,
       456,
-      95,
-      96
+      97,
+      95
     ],
     "dusk_starbook_0029": [
-      344,
+      368,
       456,
-      95,
-      96
+      97,
+      95
     ],
     "dusk_starbook_0030": [
+      488,
       456,
-      456,
-      95,
-      96
+      97,
+      95
     ],
     "dusk_starbook_0031": [
-      568,
+      608,
       456,
-      95,
-      96
+      97,
+      95
     ],
     "dusk_starbook_0032": [
       8,
       568,
-      95,
-      96
+      97,
+      95
     ],
     "dusk_starbook_0033": [
-      120,
+      128,
       568,
-      95,
-      96
+      97,
+      95
     ],
     "dusk_starbook_0034": [
-      232,
+      248,
       568,
-      95,
-      96
+      97,
+      95
     ],
     "dusk_starbook_0035": [
-      344,
+      368,
       568,
-      95,
-      96
+      97,
+      95
     ],
     "dusk_starbook_0036": [
-      456,
+      488,
       568,
-      95,
-      96
+      97,
+      95
     ],
     "dusk_starbook_0037": [
+      608,
       568,
-      568,
-      95,
-      96
+      97,
+      95
     ]
   },
   "name": "dusk_starbook",
@@ -544,55 +544,55 @@
           "key": "dusk_starbook_0029",
           "ticks": 2,
           "tick": 6,
-          "frame": 3
+          "frame": 4
         },
         {
           "key": "dusk_starbook_0030",
           "ticks": 2,
           "tick": 8,
-          "frame": 5
+          "frame": 6
         },
         {
           "key": "dusk_starbook_0031",
           "ticks": 2,
           "tick": 10,
-          "frame": 6
+          "frame": 8
         },
         {
           "key": "dusk_starbook_0032",
           "ticks": 2,
           "tick": 12,
-          "frame": 12
+          "frame": 10
         },
         {
           "key": "dusk_starbook_0033",
           "ticks": 2,
           "tick": 14,
-          "frame": 16
+          "frame": 11
         },
         {
           "key": "dusk_starbook_0034",
           "ticks": 2,
           "tick": 16,
-          "frame": 20
+          "frame": 12
         },
         {
           "key": "dusk_starbook_0035",
           "ticks": 2,
           "tick": 18,
-          "frame": 21
+          "frame": 14
         },
         {
           "key": "dusk_starbook_0036",
           "ticks": 2,
           "tick": 20,
-          "frame": 22
+          "frame": 16
         },
         {
           "key": "dusk_starbook_0037",
           "ticks": 2,
           "tick": 22,
-          "frame": 24
+          "frame": 19
         }
       ],
       "order": [
@@ -621,35 +621,27 @@
         "dusk_starbook_0037",
         "dusk_starbook_0037"
       ],
-      "job": "starbook_back_06",
+      "job": "starbook_back_15",
       "guides": [
         [
           0,
           "back_right_contact"
         ],
         [
-          9,
-          "back_left_pass"
-        ],
-        [
-          19,
+          11,
           "back_left_contact"
         ],
         [
-          29,
-          "back_right_pass"
-        ],
-        [
-          38,
+          21,
           "back_right_contact"
         ]
       ],
-      "prompt": "How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot 1) aligns with the 1.62-second mark of the target video.\n\nintegrated_multimodal_description: [Shot 1] A locked-off full-body shot of a single hand-inked 2D fantasy game sprite with clean dark outlines and flat cel shading. Seen from behind, two small white horns rise above the mage's white hair. Three pointed locks of hair hang straight down from the head, ending in a complete dark outline just above the waist. Below them a single thick white dragon tail starts at the lower back over the white and gold skirt, sweeps out to screen right and curls upward into a pointed tip. The tail has its own bold dark outline, separate from the hair above. Two short peach heels under the scalloped hem. An open book with ivory pages floats in a clear gap to screen left. The camera follows from directly behind at a fixed distance. She walks away in place over 1.62 seconds. Two small even alternating steps, one heel rolling off the ground while the other foot takes her weight. Her body dips softly twice. The hair falls straight down and the tips bounce just above her belt with her head. The dragon tail moves independently, following the slight sway of her hips with a little delay. Its broad base stays low on the skirt and its curled tip traces a shallow arc on the right side of the frame. The dark contour between the hair and the dragon tail stays clear. The open book nods slightly on the left. She remains fully rear-facing. The full silhouette stays in the frame at a constant scale. The background is completely uniform saturated chroma-key green from edge to edge, without a ground line, cast shadow, other figures or text. The light and camera remain fixed.\n\noverall_soundscape: Silence.\n\nnon_diegetic_music: N/A",
+      "prompt": "How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot 1) aligns with the 0.92-second mark of the target video.\n\nintegrated_multimodal_description: [Shot 1] A locked-off full-body shot of a single hand-inked 2D fantasy game sprite with clean dark outlines and flat cel shading. Rear view of a little white-haired mage with two tiny white horns and a white flared dress with a gold belt and scalloped hem. Three soft pointed white locks end freely at the belt. A separate thick white dragon tail grows from the lower back below the hair, curled up on screen right in a compact crescent. Both peach heels are visible below the skirt. A floating open navy book with cream pages on screen left. Directly from behind, she walks straight away in place for one two-step cycle in 0.92 seconds. With each short step the scalloped edge of her skirt kicks out softly over the moving leg, ripples across and falls back, then flutters out over the other leg. The loose ends of her hair spring up and fan apart with a little delay, bouncing back down over her gold belt, twice. Only the fabric and the loose locks flutter. Her head stays upright and centered with the horns level. Her feet alternate on parallel tracks. The right heel lifts, then the left heel lifts. Her small curled tail stays up on the right, clear of the feet. The book bobs gently. Fixed rear view. The full silhouette stays in the frame at a constant scale. The background is completely uniform saturated chroma-key green from edge to edge, without a ground line, cast shadow, other figures or text. The light and camera remain fixed.\n\noverall_soundscape: Silence.\n\nnon_diegetic_music: N/A",
       "origin": "comfy_history",
-      "length": 39,
+      "length": 22,
       "storyboard": true
     }
   },
   "start": "walkingRightLeft",
-  "sha256": "9084fe1c26fab643cbf7eac7263a27b39a8ff285a5c1a6fd3073b833c9271565"
+  "sha256": "70f4cf9baa529e70805c8d4591317c4189f2b742061670300e47fd16f49063e3"
 }
