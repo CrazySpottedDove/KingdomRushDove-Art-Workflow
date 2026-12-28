@@ -9,6 +9,12 @@ description: 为 KingdomRushDove 从文字或参考图设计原创 KR 战场小�
 
 ## 起步
 
+**先站稳，再动起来。** 单独设计能承重的待机姿势。原地攻击、施法、互动从待机起势，发力后顺势收回同一待机。移动要按实际位移检查支撑脚，原地要检查鞋底和重心。滑稽动作也要有受力、惯性和落点。常态按每秒 15 张画选帧，发力等短促关键段可用每秒 30 张。交付前按[落脚与收势](references/motion.md#落脚与收势)检查连续动作。
+
+**要求一致的动作必须[整组重做](references/motion.md#整组重做)。** 任一成员需要重做，先列全同组成员，再用同一套动作约束重新生成、选帧和验收全组。三向行走的侧、正、背缺一不可，三向冲刺另成一组。只有用户明确指定局部试验时才单独出片，标为试片，不能当作整组完成。
+
+**三向移动必须像同一个动作换了机位。** 行走、冲刺等各自共用一套步态。出姿势前先定支撑顺序、重心和随动，三向提示词沿用同一描述。按[三向验收](references/motion.md#三向走路)并排核对关键姿势和最终选帧。任一方向改变了步态、身体倾角或明暗层次，先修正再交付。
+
 配套的 [工作流仓库](https://github.com/CrazySpottedDove/KingdomRushDove-Art-Workflow) 自带三向行走工程和 H3 成片。用户只想看结果时，打开仓库里的 `examples/starbook/result/index.html`。安装本 Skill 后仍需按[操作手册](https://github.com/CrazySpottedDove/KingdomRushDove-Art-Workflow/blob/main/docs/workflow.md)单独安装命令行。CLI 可在任意工作目录使用。纯出图阶段也可以直接使用本技能的提示词。
 
 1. 记录身份、轮廓、衣装、物件、正背面差异、战场高度和动作。在设定中写角色自身的左右手，镜头位置单独写。无参考时先列关键选择，设计已经明确时直接执行。制作人形三向行走用 `doveart init 工作目录 --name 英文代号 --three-views --look "英文设定"`。工具会创建 `character.json`、`prompts/` 和 `boards/`。

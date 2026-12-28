@@ -68,6 +68,10 @@ class Workflow(unittest.TestCase):
         self.assertEqual({f.stem for f in prompts.iterdir()}, {"master", "side", "front", "back"})
         for path in prompts.iterdir():
             self.assertIn(new["look"], path.read_text())
+        self.assertIn("both planted feet", (prompts / "master.txt").read_text())
+        for view, (action, *_) in start.VIEWS.items():
+            self.assertIn("supporting foot", (prompts / (view + ".txt")).read_text())
+            self.assertIn("cancel forward travel", new["actions"][action]["video"]["motion"])
         for view, height, dx in [("side", 496, 3), ("front", 529, 5), ("back", 553, -6)]:
             board = EXAMPLE / "boards" / (view + ".png")
             sizing = {"height": 92} if view == "side" else {"scale": scale_value(f"92/{height}")}

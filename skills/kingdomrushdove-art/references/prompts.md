@@ -24,6 +24,12 @@ Images 1 and 2 are actual on-map unit sprites. Use ONLY their graphic language: 
 
 ## B　从母稿到三向关键姿势
 
+三向共用一段具体的动作描述，写明哪只脚先落地、何时换重、身体倾角、手臂与持物位置、头髋起伏和发梢衣摆的滞后。每个机位仅补充屏幕方向、透视与遮挡。姿势板和 H3 都沿用这一约束，按角色替换下文示例中的步态和造型。
+
+```text
+Show the same movement from a different camera angle. Preserve the support sequence, relative timing, stride, torso lean, head and hip motion, arm action, grip and follow-through. Account for foreshortening and occlusion. Keep the same lighting and contrast across views, with readable shadow shapes on the character that follow the overlapping forms.
+```
+
 图片输入只有已通过的 `master.png`。背面可再附正面板来对齐头身比。每次用下面的共用段和**一个方向段**，独立出一张透明板。四格顺序固定为左上、右上、左下、右下。每格一人，每人一本书。提示词里的左右手以人物自身为准，screen left / right 单独指屏幕方向。
 
 ```text
@@ -60,9 +66,27 @@ All four figures walk AWAY, directly from behind and slightly above. Show the ba
 - 横向走成大跨步。先等比比对母稿与落脚姿势。这个角色试放到 65 像素高，母稿从脚底到裙下最高的肤色约 8.5 像素。若走路突然到 14 像素，需要检查剪裁和步幅。`Keep the identical long sloping hem at its resting height. Only small ankles and round feet peek out, as in image 2. Take short low steps. At a pass, the ankles overlap and the toes skim the ground. Do not lift or open the skirt. Keep the upper body, floating book and dragon tail intact.`
 - 背面龙尾和长发连起来。`Restore the single low white dragon tail from image 2. Its base is at the lower back. It curves out sideways over the skirt into a raised tip. Preserve the separate contour of the long hair descending from the scalp. Keep the two shapes distinct at their overlap. Do not add scales, spikes, ribbons or extra tails.`
 
+## 落脚与收势提示词
+
+依动作选用，写明哪只脚承重、道具受力方向及终态。用实际移速按[落脚与收势](motion.md#落脚与收势)复核成片。
+
+待机与原地出手
+
+> Begin and finish in the same balanced ready stance. Keep the weight over the supporting feet and the soles planted in the same spots throughout the wind-up, impact, follow-through and recovery. Settle naturally before the cut. No sliding or snapping back. Let the outfit and prop follow with a short delay.
+
+行走与跑步
+
+> Center the body as on a treadmill. During stance the supporting foot travels back relative to the hips to cancel forward travel over the ground. Roll from contact to toe-off, then lift and swing the free foot through. Keep the same cadence, stride and weight transfers in every view. No skating or lateral drift.
+
+滑稽失衡
+
+> Show the cause of the imbalance, the weight shift, a visible catch step or brace, and a stable landing. Exaggerate the reaction and delayed prop motion while respecting gravity, grip and planted contact points.
+
 ## D　让 H3 产生运动
 
-上述提示词用于造型和画关键姿势。H3 读取已经画好的首尾与中间姿势，描述只需要镜头、演员、动作、画面约束。把不随时间变的设定写进 `look`，每个方向的节奏写进 `video.motion`。`doveart plan` 会把二者组合成可检查的 `prompt.txt`。
+返修先按[整组重做](motion.md#整组重做)列齐所有机位。逐份核对共用动作描述。循环动作要明确末段如何延续到开头，支撑脚、重心、手持物和随动物跨接缝时的方向和速度应自然延续，避免临近尾帧突然归位或重复停顿。首尾引导图相同仍须检查接缝前后的实际运动。
+
+H3 读取已经画好的首尾与中间姿势。把不随时间变的设定写进 `look`，各向的 `video.motion` 复用 B 节确定的动作和相对节奏，分别写明镜头与可见部件。用 `doveart plan` 对照三份 `prompt.txt` 和引导图，检查同一相位是否由同一侧承重。
 
 ```text
 Facing screen right in a slightly elevated three-quarter view, she walks in place through exactly one two-step cycle over {duration} seconds. Her right foot lands ahead, the knee softens, the left heel lifts and passes behind it. Halfway through the left foot plants in front. The right knee then passes in front and the right foot reaches the opening contact. Both legs retain the same warm skin tone, separated by the ink contour at crossings. The hips rise a little on each pass and stay centered. Hair tips follow the head. The dragon tail follows the hips independently and its curled tip traces a low arc on screen left. The gold-trimmed skirt stays low. One open book floats beside her shoulder with a small delayed bob. The face remains blank.

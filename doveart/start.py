@@ -79,7 +79,9 @@ def starter(unit, look, three_views=False):
                 + " Complete one cycle of two short alternating steps in place over "
                 "{duration} seconds. The right foot starts ahead. The left foot passes and plants "
                 "halfway through, then the right foot lifts, passes and lands again. The body "
-                "rises slightly at each pass. Maintain a fixed heading, a consistent costume "
+                "rises slightly at each pass. During stance the supporting foot travels back "
+                "relative to the hips to cancel forward travel over the ground. Roll to toe-off "
+                "before lifting. No skating or lateral drift. Maintain a fixed heading, a consistent costume "
                 "silhouette and stable prop placement. Follow through softly and close the loop.",
             },
         }
@@ -94,7 +96,8 @@ def write_briefs(dest, project):
     write(
         prompts / "master.txt",
         "ONE full-body battle sprite in a neutral standing pose, facing screen right at a "
-        "three-quarter angle. If an identity reference is provided, preserve its clothes, colors and props. "
+        "three-quarter angle. Balance the weight over both planted feet in a stable ready stance. "
+        "No running lean or mid-stride pose. If an identity reference is provided, preserve its clothes, colors and props. "
         "Simplify its drawing to the battle scale.\n\n" + identity + "\n\n" + STYLE,
     )
     for view, (action, _, _, direction) in VIEWS.items():
@@ -106,7 +109,8 @@ def write_briefs(dest, project):
             "key poses of exactly the same unit on one square 2 by 2 sheet. Each equal cell "
             "contains one complete figure at the same scale and foot line. Wide transparent "
             "gutters between cells. No cropping. Keep all clothes and held objects consistent. "
-            "Keep a grounded step with little change in hem height. Hair follows the head, "
+            "Keep a grounded step with little change in hem height. Show the hips passing over "
+            "the supporting foot before toe-off, with no sideways slip. Hair follows the head, "
             "a tail if present follows the hips with a distinct contour.\n\n"
             + identity
             + "\n\n"
